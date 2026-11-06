@@ -172,6 +172,27 @@ malesuada fames ac ante ipsum primis in faucibus.</p>
   <p>Microsoft Edge is a web browser developed by Microsoft, released in 2015. Microsoft Edge replaced Internet Explorer.</p>
     </article>
 
+    var date = new Date();
+    var hour = date.getHours();
+
+    // Apply the light or dark stylesheet based on the time of day
+    if (hour >= 6 && hour < 18) {
+      // If the time is between 6am and 6pm, use the light theme
+      var link = document.createElement("link");
+      link.setAttribute("rel", "stylesheet");
+      link.setAttribute("type", "text/css");
+      link.setAttribute("href", "light.css");
+      document.head.appendChild(link);
+    } else {
+      // Otherwise, use the dark theme
+      var link = document.createElement("link");
+      link.setAttribute("rel", "stylesheet");
+      link.setAttribute("type", "text/css");
+      link.setAttribute("href", "dark.css");
+      document.head.appendChild(link);
+    }
+    </script>
+
     <footer> @2026 <br>
     Milano <br>
     Via Dante, 25 <br> </footer>
