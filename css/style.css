@@ -72,3 +72,19 @@ nav li {
     display: inline-block;
     padding-right: 1.5em;
 }
+
+<!--External sources for this portion of code below: https://dev.to/mohsenkamrani/set-the-theme-of-a-website-based-on-the-time-of-the-day-no-external-library-5ank -->
+:root, html[data-theme='light'] {
+    --background-color: white;
+    --text-color: black;
+}
+
+html[data-theme='dark'] {
+    --background-color: black;
+    --text-color: white;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+}
