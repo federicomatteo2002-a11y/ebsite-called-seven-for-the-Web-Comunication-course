@@ -1,0 +1,93 @@
+<<<<<<< HEAD
+=======
+<!--External sources for the code: W3C and web design playground 11.2 -->
+.fa {
+    font-size: 30px;
+}
+
+.facebook {
+    color: #1877F2;
+}
+
+.instagram {
+    color: #E4405F;
+}
+
+.youtube {
+    color: #FF0000;
+}
+
+.twitter {
+    color: #1DA1F2;
+}
+
+.linkedin {
+    color: #0A66C2;
+}
+
+.whatsapp {
+    color: #25D366;
+}
+
+nav {
+  display: block;}
+
+h1 {
+  background-color: green;}
+
+div {
+  background-color: lightblue;}
+
+p {
+  background-color: yellow;}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-size: 100%;
+}
+body {
+    max-width: 50em;
+    font-family: Georgia, serif;
+    font-size: 1em;
+    line-height: 1.4;
+}
+header {
+    padding:  .5em 0 .1em 1em;
+}
+header h1 {
+    display: inline-block;
+    padding-left: .5em;
+    font-size: 2.5em;
+}
+nav {
+    padding: .5em;
+    color: #222;
+    text-transform: uppercase;
+}
+nav ul {
+    list-style-type: none;
+    padding-left: .5em;
+}
+nav li {
+    display: inline-block;
+    padding-right: 1.5em;
+}
+
+<!--External sources for this portion of code below: https://dev.to/mohsenkamrani/set-the-theme-of-a-website-based-on-the-time-of-the-day-no-external-library-5ank -->
+:root, html[data-theme='light'] {
+    --background-color: white;
+    --text-color: black;
+}
+
+html[data-theme='dark'] {
+    --background-color: black;
+    --text-color: white;
+}
+
+body {
+    background: var(--background-color);
+    color: var(--text-color);
+}
+>>>>>>> ceead9eaa4063e33aa9a1539b2b35fb262a21728
