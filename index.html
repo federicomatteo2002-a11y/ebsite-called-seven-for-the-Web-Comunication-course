@@ -12,6 +12,54 @@
 
 <body id="top">
 
+    <!-- class site top created by Gemini -->
+<header class="site-top">
+  <!-- Top light bar with brand name -->
+  <div class="brand-bar">
+    <a href="#top" class="brand-logo">GIUSEPPE RAMBALDI</a>
+    <div class="brand-utils">
+      <a href="#stores" aria-label="Stores">Stores</a>
+      <a href="#account" aria-label="Account">Account</a>
+    </div>
+  </div>
+
+  <!-- Top black announcement bar -->
+  <div class="announcement-bar" role="region" aria-label="Announcements">
+    <div class="announcement-controls">
+      <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+      <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+      <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+    </div>
+
+    <p class="announcement-text" id="announcementText">
+      Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+    </p>
+  </div>
+</header>
+
+<!-- End of the site top -->
+
+<!-- START: Black announcement bar container -->
+<div class="announcement-bar" role="region" aria-label="Announcements">
+
+  <!-- START: Announcement counter and navigation arrows -->
+  <div class="announcement-controls">
+    <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+    <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+    <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+  </div>
+  <!-- END: Announcement counter and navigation arrows -->
+
+  <!-- START: Centered announcement message -->
+  <p class="announcement-text" id="announcementText">
+    Sign in with your account and get complimentary shipping on orders over €150
+  </p>
+  <!-- END: Centered announcement message -->
+
+</div>
+<!-- END: Black announcement bar container -->
+
+
     <!-- The doctype tag, the head tag and the body tag come from W3C-->
 
     <div class="div1">
@@ -44,7 +92,10 @@
 
 
         </nav>
+        <input type="text" placeholder="Search..">
     </div>
+
+
 
     <!-- The popup element originally came from W3C. -->
 
@@ -85,6 +136,35 @@
             </li>
         </ul>
     </section>
+
+    <!-- Promo pop up created by Gemini to imitate the one from the Armani website -->
+
+    <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="promo-card">
+    <button type="button" class="promo-close" id="closePromoModal" aria-label="Chiudi finestra">&times;</button>
+
+    <div class="promo-media">
+      <img
+        src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+        alt="Confezione regalo con nastro e dettagli"
+      >
+    </div>
+
+    <div class="promo-content">
+      <h2 id="promoTitle" class="promo-title">ALL I WANT IS A|X</h2>
+      <p class="promo-text">
+        C'è chi ama i dettagli, chi segue le ultime tendenze e chi ha uno stile tutto suo.
+        Per ognuno, un regalo da far trovare sotto l'albero. Esplora la selezione di idee regalo
+        per sorprendere ogni personalità.
+      </p>
+
+      <div class="promo-actions">
+        <a href="#uomo" class="promo-btn">Uomo</a>
+        <a href="#donna" class="promo-btn">Donna</a>
+      </div>
+    </div>
+  </div>
+</div>
 
     <div class="hero-image">
 <div class="hero-split">
