@@ -72,7 +72,9 @@
 
 
         </nav>
-        <input type="text" placeholder="Search..">
+        <form action="search.html" method="get" class="search-form" role="search">
+            <input type="text" name="q" placeholder="Search.." aria-label="Search">
+        </form>
     </div>
 
 
@@ -91,8 +93,8 @@
     <!-- This carousel down here is for the bags and accessories. Originally it came from W3C. Afterwards I asked Gemini to include the links to the pictures. -->
     <section class="carousel" aria-labelledby="accessories-carousel-heading">
         <h3 id="accessories-carousel-heading" class="visuallyhidden">Giuseppe Rambaldi</h3>
-        <a href="Bags for her"> Bags for her </a>
-        <a href="Bags for him"> Bags for him </a>
+        <a href="women-bags.html"> Bags for her </a>
+        <a href="men-bags.html"> Bags for him </a>
 
         <!-- START: Carousel navigation buttons added by Gemini -->
         <div class="carousel-controls">
@@ -108,7 +110,7 @@
                         <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
                             alt="Shoes for women - front view" class="img-main" width="500" height="600">
                         <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
-                            alt="Shoes for women - detail view" class="img-hover" width="500" height="600">
+                            alt="Shoes for women - detail view" class="img-hover" width="500" height="600" loading="lazy">
                     </div>
                     <span>Shoes for women</span>
                 </a>
@@ -119,7 +121,7 @@
                         <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
                             alt="Shoes for men - front view" class="img-main" width="500" height="600">
                         <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80"
-                            alt="Shoes for men - detail view" class="img-hover" width="500" height="600">
+                            alt="Shoes for men - detail view" class="img-hover" width="500" height="600" loading="lazy">
                     </div>
                     <span>Shoes for men</span>
                 </a>
@@ -130,7 +132,7 @@
                         <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
                             alt="Women's bags and leather goods" class="img-main" width="500" height="600">
                         <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
-                            alt="Women's bags - alternate view" class="img-hover" width="500" height="600">
+                            alt="Women's bags - alternate view" class="img-hover" width="500" height="600" loading="lazy">
                     </div>
                     <span>Women's bags and leather goods</span>
                 </a>
@@ -141,7 +143,7 @@
                         <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
                             alt="Men's bags and leather goods" class="img-main" width="500" height="600">
                         <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
-                            alt="Men's bags - alternate view" class="img-hover" width="500" height="600">
+                            alt="Men's bags - alternate view" class="img-hover" width="500" height="600" loading="lazy">
                     </div>
                     <span>Men's bags and leather goods</span>
                 </a>
@@ -159,6 +161,7 @@
       <img
         src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
         alt="Confezione regalo con nastro e dettagli"
+        loading="lazy"
       >
     </div>
 
@@ -171,8 +174,8 @@
       </p>
 
       <div class="promo-actions">
-        <a href="#uomo" class="promo-btn">Uomo</a>
-        <a href="#donna" class="promo-btn">Donna</a>
+        <a href="men-bags.html" class="promo-btn">Uomo</a>
+        <a href="women-bags.html" class="promo-btn">Donna</a>
       </div>
     </div>
   </div>
@@ -180,8 +183,8 @@
 
     <div class="hero-image">
 <div class="hero-split">
-  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Men tailored dark suit look">
-  <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Women evening runway look">
+  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Men tailored dark suit look" loading="lazy">
+  <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Women evening runway look" loading="lazy">
 </div>
         <div class="hero-text">
             <h1>Giuseppe Rambaldi </h1>
@@ -196,11 +199,11 @@
         <summary>Explore the collection</summary>
         <div class="dropdown-content">
             <ul class="dropdown-list">
-                <li><a href="#">Giorgio Armani</a></li>
-                <li><a href="#">Emporio Armani</a></li>
-                <li><a href="#">EA7 Emporio Armani</a></li>
-                <li><a href="#">Armani / Casa</a></li>
-                <li><a href="#">Beauty & Profumi</a></li>
+                <li><a href="presentation.html">Giorgio Armani</a></li>
+                <li><a href="women-shoes.html">Emporio Armani</a></li>
+                <li><a href="men-shoes.html">EA7 Emporio Armani</a></li>
+                <li><a href="search.html">Armani / Casa</a></li>
+                <li><a href="contacts.html">Beauty & Profumi</a></li>
             </ul>
         </div>
     </details>
@@ -209,7 +212,7 @@
 
     <div class="hero-image">
         <img src="https://images.vs-static.com/4Dmypj-_hspjjK_71Iiocl4gaHg=/536x0:1578x1563/1900x0/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e.webp"
-            alt="The charm of the festive season women's evening collection">
+            alt="The charm of the festive season women's evening collection" loading="lazy">
         <div class="hero-text">
             <h1>The charm of the festive season
             </h1>
@@ -220,7 +223,7 @@
 
     <div class="hero-image">
         <img src="https://www.azafashions.com/blog/wp-content/uploads/2023/07/Horizontal-1.jpg"
-            alt="The dress code of the festive season men's evening suit">
+            alt="The dress code of the festive season men's evening suit" loading="lazy">
         <div class="hero-text">
             <h1>The dress code of the festive season</h1>
             <p></p>
@@ -230,7 +233,7 @@
 
     <div class="hero-image">
         <img src="https://ilziyokwyxmiwigugrcl.supabase.co/storage/v1/object/public/admin-uploads/stories/1791446282079-71pqx1s.png"
-            alt="Our table selection festive dining table setting">
+            alt="Our table selection festive dining table setting" loading="lazy">
         <div class="hero-text">
             <h1>Our table selection</h1>
             <p></p>
@@ -250,7 +253,7 @@
                 <a href="men-shoes.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
-                            alt="Tailored leather loafers" width="400" height="480">
+                            alt="Tailored leather loafers" width="400" height="480" loading="lazy">
                     </div>
                     <span class="recommended-label">Tailored Leather Loafers</span>
                 </a>
@@ -260,7 +263,7 @@
                 <a href="women-bags.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
-                            alt="Minimalist structured handbag" width="400" height="480">
+                            alt="Minimalist structured handbag" width="400" height="480" loading="lazy">
                     </div>
                     <span class="recommended-label">Minimalist Structured Bag</span>
                 </a>
@@ -270,7 +273,7 @@
                 <a href="men-bags.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
-                            alt="Matte black leather tote" width="400" height="480">
+                            alt="Matte black leather tote" width="400" height="480" loading="lazy">
                     </div>
                     <span class="recommended-label">Matte Black Leather Tote</span>
                 </a>
@@ -280,7 +283,7 @@
                 <a href="women-shoes.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
-                            alt="Evening footwear edit" width="400" height="480">
+                            alt="Evening footwear edit" width="400" height="480" loading="lazy">
                     </div>
                     <span class="recommended-label">Evening Footwear Edit</span>
                 </a>
@@ -343,7 +346,7 @@
         <a href="#top">Get back to the top</a>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js" defer></script>
 </body>
 
 </html>
