@@ -102,6 +102,63 @@
   display: block;
 }
 
+/* This search panel code was originally created by the user called chill on stack overflow and then modified by Gemini */
+.search-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background-color: rgba(255, 255, 255, 0.98);
+  overflow-y: auto;
+  padding: 32px 20px;
+}
+
+.search-panel-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.search-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+}
+
+.brand-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.brand-tabs button {
+  padding: 10px 16px;
+  border: 1px solid #ddd;
+  background: #f7f7f7;
+  cursor: pointer;
+}
+
+.brand-tabs button.active {
+  border-color: #111;
+  background: #fff;
+  font-weight: 600;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+/* End of the part about the search panel code */
+
 /* This popup code was taken from W3C */
 
 /* Popup container */
