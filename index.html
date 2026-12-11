@@ -77,6 +77,35 @@
         </form>
     </div>
 
+    <!-- Code that originally was created by the user Chill on stack overflow but that I asked Gemini to change. -->
+
+    <div class="search-overlay" id="searchOverlay" hidden>
+  <div class="search-panel">
+    <div class="search-top">
+      <h2>Cosa stai cercando?</h2>
+      <button type="button" id="closeSearch">Chiudi</button>
+    </div>
+
+    <form id="searchForm" onsubmit="return false;">
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Cerca per prodotto, taglia o colore"
+      />
+    </form>
+
+    <div class="brand-tabs" id="brandTabs">
+      <button type="button" class="active" data-brand="ALL">TUTTI</button>
+      <button type="button" data-brand="EMPORIO ARMANI">EMPORIO ARMANI</button>
+      <button type="button" data-brand="EA7">EA7</button>
+      <button type="button" data-brand="ARMANI EXCHANGE">ARMANI EXCHANGE</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</div>
+
+    <!--End of the search bar overlay section -->
 
 
     <!-- The popup element originally came from W3C. -->
