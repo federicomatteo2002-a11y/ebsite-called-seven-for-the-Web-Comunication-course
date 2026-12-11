@@ -84,6 +84,17 @@
             </div>
 
             <div class="products-grid" id="productsGrid"></div>
+
+            <!-- The gallery code comes from Stack Overflow (https://stackoverflow.com/questions/66759083/creating-a-product-gallery, answer https://stackoverflow.com/a/66759313 by user nad, CC BY-SA 4.0). -->
+            <div class="gallery">
+                @foreach ($image as $item)
+                <div class="gallery__item">
+                    <a class="image-zoom" href="{{ asset('uploads/property/large/'.$item->path) }}" rel="prettyPhoto[gallery]">
+                        <img src="{{ asset('uploads/property/small/'.$item->path) }}" class="img-responsive" alt="CEC Gallery">
+                    </a>
+                </div>
+                @endforeach
+            </div>
         </div>
     </div>
     <!-- End of the search bar overlay section -->
@@ -347,34 +358,6 @@
         <a href="#top">Get back to the top</a>
     </div>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const searchOverlay = document.getElementById("searchOverlay");
-            const searchInput = document.getElementById("searchInput");
-            const closeSearch = document.getElementById("closeSearch");
-            const searchTriggers = document.querySelectorAll('a[href="#searchOverlay"], #openSearchLink');
-
-            if (searchOverlay) {
-                searchTriggers.forEach(function (link) {
-                    link.addEventListener("click", function (event) {
-                        event.preventDefault();
-                        searchOverlay.hidden = false;
-                        searchOverlay.classList.add("is-open", "active", "open");
-                        if (searchInput) {
-                            searchInput.focus();
-                        }
-                    });
-                });
-
-                if (closeSearch) {
-                    closeSearch.addEventListener("click", function () {
-                        searchOverlay.hidden = true;
-                        searchOverlay.classList.remove("is-open", "active", "open");
-                    });
-                }
-            }
-        });
-    </script>
     <script src="script.js" defer></script>
 </body>
 
