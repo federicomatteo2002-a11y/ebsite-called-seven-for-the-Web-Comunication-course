@@ -29,17 +29,38 @@ window.addEventListener("scroll", () => {
   }
 }, { passive: true });
 
-/* Code created by Gemini for the search bar */
+/* Search overlay open and close */
 
 document.addEventListener("DOMContentLoaded", function () {
-  const searchLink = document.getElementById("searchLink");
-  const searchPanel = document.getElementById("searchPanel");
+  const searchOverlay = document.getElementById("searchOverlay");
+  const searchInput = document.getElementById("searchInput");
+  const closeSearch = document.getElementById("closeSearch");
+  const searchTriggers = document.querySelectorAll('a[href="#searchOverlay"], #openSearchLink');
 
-  if (searchLink && searchPanel) {
-    searchLink.addEventListener("click", function (event) {
+  if (!searchOverlay) return;
+
+  function openSearchOverlay(event) {
+    if (event) {
       event.preventDefault();
-      searchPanel.classList.toggle("open");
-    });
+    }
+    searchOverlay.hidden = false;
+    searchOverlay.classList.add("is-open", "active", "open");
+    if (searchInput) {
+      searchInput.focus();
+    }
+  }
+
+  function closeSearchOverlay() {
+    searchOverlay.hidden = true;
+    searchOverlay.classList.remove("is-open", "active", "open");
+  }
+
+  searchTriggers.forEach(function (link) {
+    link.addEventListener("click", openSearchOverlay);
+  });
+
+  if (closeSearch) {
+    closeSearch.addEventListener("click", closeSearchOverlay);
   }
 });
 
