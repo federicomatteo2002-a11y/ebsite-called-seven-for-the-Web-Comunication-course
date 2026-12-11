@@ -168,20 +168,20 @@
   cursor: pointer;
 }
 
-/* The actual popup (appears on top) */
+/* The actual popup (positioned in the bottom-right corner) */
 .popup .popuptext {
   visibility: hidden;
-  width: 160px;
+  width: 180px;
   background-color: #555;
   color: #fff;
   text-align: center;
   border-radius: 6px;
-  padding: 8px 0;
-  position: absolute;
-  z-index: 1;
-  bottom: 125%;
-  left: 50%;
-  margin-left: -80px;
+  padding: 8px 10px;
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 999;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
 /* Popup arrow */
@@ -189,8 +189,7 @@
   content: "";
   position: absolute;
   top: 100%;
-  left: 50%;
-  margin-left: -5px;
+  right: 18px;
   border-width: 5px;
   border-style: solid;
   border-color: #555 transparent transparent transparent;
@@ -199,8 +198,8 @@
 /* Toggle this class when clicking on the popup container (hide and show the popup) */
 .popup .show {
   visibility: visible;
-  -webkit-animation: fadeIn 1s;
-  animation: fadeIn 1s;
+  -webkit-animation: fadeIn 0.3s;
+  animation: fadeIn 0.3s;
 }
 
 /* Add animation (fade in the popup) */
