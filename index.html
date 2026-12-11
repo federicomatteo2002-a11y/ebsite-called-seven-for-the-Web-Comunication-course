@@ -7,7 +7,7 @@
     <title> Giuseppe Rambaldi Homepage </title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-    <link rel="icon" type="image/x-icon" href="/images/favicon.jpg">
+    <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
 </head>
 
 <body id="top">
@@ -39,26 +39,6 @@
 
 <!-- End of the site top -->
 
-<!-- START: Black announcement bar container -->
-<div class="announcement-bar" role="region" aria-label="Announcements">
-
-  <!-- START: Announcement counter and navigation arrows -->
-  <div class="announcement-controls">
-    <span class="announcement-counter" id="announcementCounter">1 / 2</span>
-    <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
-    <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
-  </div>
-  <!-- END: Announcement counter and navigation arrows -->
-
-  <!-- START: Centered announcement message -->
-  <p class="announcement-text" id="announcementText">
-    Sign in with your account and get complimentary shipping on orders over €150
-  </p>
-  <!-- END: Centered announcement message -->
-
-</div>
-<!-- END: Black announcement bar container -->
-
 
     <!-- The doctype tag, the head tag and the body tag come from W3C-->
 
@@ -75,18 +55,18 @@
                 <p>
                     ☰
                 </p>
-                <a href="/html/">Menu</a>
+                <a href="index.html">Menu</a>
 
                 <p>
                     ⌕
                 </p>
-                <a href="/Search/">Search</a>
+                <a href="search.html">Search</a>
 
             </div>
 
 
             <div class="navigation-right">
-                <a href="Contacts"> Contacts </a>
+                <a href="contacts.html"> Contacts </a>
                 <i class="fa fa-shopping-bag"></i>
             </div>
 
@@ -113,26 +93,58 @@
         <h3 id="accessories-carousel-heading" class="visuallyhidden">Giuseppe Rambaldi</h3>
         <a href="Bags for her"> Bags for her </a>
         <a href="Bags for him"> Bags for him </a>
-        <ul class="carousel-track">
+
+        <!-- START: Carousel navigation buttons added by Gemini -->
+        <div class="carousel-controls">
+            <button type="button" class="carousel-btn" id="carouselPrev" aria-label="Previous slide">&lsaquo;</button>
+            <button type="button" class="carousel-btn" id="carouselNext" aria-label="Next slide">&rsaquo;</button>
+        </div>
+        <!-- END: Carousel navigation buttons added by Gemini -->
+
+        <ul class="carousel-track" id="carouselTrack">
             <li class="slide">
-                <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
-                    alt="A picture of shoes for women" width="500" height="600">
-                <a href="..."> Shoes for women </a>
+                <a href="women-shoes.html" class="slide-link">
+                    <div class="image-hover-wrapper">
+                        <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Shoes for women - front view" class="img-main" width="500" height="600">
+                        <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80"
+                            alt="Shoes for women - detail view" class="img-hover" width="500" height="600">
+                    </div>
+                    <span>Shoes for women</span>
+                </a>
             </li>
             <li class="slide">
-                <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
-                    alt="A picture of shoes for men" width="500" height="600">
-                <a href="..."> Shoes for men </a>
+                <a href="men-shoes.html" class="slide-link">
+                    <div class="image-hover-wrapper">
+                        <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Shoes for men - front view" class="img-main" width="500" height="600">
+                        <img src="https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80"
+                            alt="Shoes for men - detail view" class="img-hover" width="500" height="600">
+                    </div>
+                    <span>Shoes for men</span>
+                </a>
             </li>
             <li class="slide">
-                <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
-                    alt="A picture of a white handbag" width="500" height="600">
-                <a href="..."> Women's bags and leather goods </a>
+                <a href="women-bags.html" class="slide-link">
+                    <div class="image-hover-wrapper">
+                        <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Women's bags and leather goods" class="img-main" width="500" height="600">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+                            alt="Women's bags - alternate view" class="img-hover" width="500" height="600">
+                    </div>
+                    <span>Women's bags and leather goods</span>
+                </a>
             </li>
             <li class="slide">
-                <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
-                    alt="A picture of a black handbag" width="500" height="600">
-                <a href="..."> Men's bags and leather goods </a>
+                <a href="men-bags.html" class="slide-link">
+                    <div class="image-hover-wrapper">
+                        <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Men's bags and leather goods" class="img-main" width="500" height="600">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+                            alt="Men's bags - alternate view" class="img-hover" width="500" height="600">
+                    </div>
+                    <span>Men's bags and leather goods</span>
+                </a>
             </li>
         </ul>
     </section>
@@ -225,9 +237,82 @@
             <button>Discover the collection</button>
         </div>
     </div>
-    
+
+    <!-- START: Recommended products section (Giuseppe Rambaldi Experience) -->
+    <section class="recommended-bar" aria-labelledby="recommended-heading">
+        <div class="recommended-header">
+            <h2 id="recommended-heading" class="recommended-title">Recommended for you</h2>
+            <a href="search.html" class="recommended-more">View all</a>
+        </div>
+
+        <div class="recommended-track">
+            <article class="recommended-card">
+                <a href="men-shoes.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Tailored leather loafers" width="400" height="480">
+                    </div>
+                    <span class="recommended-label">Tailored Leather Loafers</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="women-bags.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Minimalist structured handbag" width="400" height="480">
+                    </div>
+                    <span class="recommended-label">Minimalist Structured Bag</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="men-bags.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Matte black leather tote" width="400" height="480">
+                    </div>
+                    <span class="recommended-label">Matte Black Leather Tote</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="women-shoes.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Evening footwear edit" width="400" height="480">
+                    </div>
+                    <span class="recommended-label">Evening Footwear Edit</span>
+                </a>
+            </article>
+        </div>
+    </section>
+    <!-- END: Recommended products section -->
 
     <hr>
+
+    <section class="footer-columns" aria-label="Site sections">
+        <div class="footer-col">
+            <h2>Collections</h2>
+            <a href="index.html">Women</a>
+            <a href="index.html">Men</a>
+        </div>
+        <div class="footer-col">
+            <h2>Experience</h2>
+            <a href="search.html">Search</a>
+            <a href="contacts.html">Boutiques</a>
+        </div>
+        <div class="footer-col">
+            <h2>Client Care</h2>
+            <a href="contacts.html">Contacts</a>
+            <a href="#top">Returns</a>
+        </div>
+        <div class="footer-col">
+            <h2>Giuseppe Rambaldi</h2>
+            <a href="presentation.html">Presentation</a>
+            <a href="#top">Back to top</a>
+        </div>
+    </section>
 
     <div class="top-bar">
         <div class="social-icons">
@@ -257,6 +342,8 @@
     <div class="return-banner">
         <a href="#top">Get back to the top</a>
     </div>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
