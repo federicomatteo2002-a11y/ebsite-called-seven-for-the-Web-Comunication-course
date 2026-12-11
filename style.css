@@ -1,8 +1,17 @@
 /* CSS OF THE MAIN PAGE */
 
-/* Added position fixed to the navigation bar so that it remains visible at the top of the page when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background transparent and the text white like in the Armani website. To maintain the navigation banner in the top of the page it said to put right: 0, left: 0 and widsht: 100%. */
+/* START: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
+.div1 {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: transparent;
+}
+/* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
+
+/* Added position fixed to the navigation bar so that it remains visible at the top of the page when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background transparent and the text white like in the Armani website. To maintain the navigation banner in the top of the page it said to put right: 0, left: 0 and width: 100%. */
 .navigationbar {
-  position: fixed;
+  position: relative;
   top: 0;
   left: 0;
   width: 100%;
@@ -12,6 +21,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 24px;
+  box-sizing: border-box;
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -31,9 +41,9 @@
   text-decoration: underline;
 }
 
-/* Added a transition effect for the background color and text color when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background white and the text black like in the Armani website. */ 
- 
- .scrolled {
+/* Added a transition effect for the background color and text color when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background white and the text black like in the Armani website. */
+
+.scrolled {
   background-color: white;
   color: black;
   transition: background-color 0.3s, color 0.3s;
@@ -41,11 +51,9 @@
 
 .navigation-left,
 .navigation-right {
-
   align-items: center;
   display: flex;
   gap: 8px;
-
 }
 
 /* This part of the code comes from W3C */
@@ -62,7 +70,6 @@
 
 /* When the screen is less than 600px wide, stack the links and the search field vertically instead of horizontally */
 @media screen and (max-width: 600px) {
-
   .navigationbar a,
   .navigationbar input[type=text] {
     float: none;
@@ -120,22 +127,6 @@
   margin-left: -80px;
 }
 
-/* The actual popup (appears on top) */
-.popup .popuptext {
-  visibility: hidden;
-  width: 160px;
-  background-color: #555;
-  color: #fff;
-  text-align: center;
-  border-radius: 6px;
-  padding: 8px 0;
-  position: absolute;
-  z-index: 1;
-  bottom: 125%;
-  left: 50%;
-  margin-left: -80px;
-}
-
 /* Popup arrow */
 .popup .popuptext::after {
   content: "";
@@ -152,28 +143,25 @@
 .popup .show {
   visibility: visible;
   -webkit-animation: fadeIn 1s;
-  animation: fadeIn 1s
+  animation: fadeIn 1s;
 }
 
 /* Add animation (fade in the popup) */
 @-webkit-keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity: 1;}
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes fadeIn {
-  from {opacity: 0;}
-  to {opacity:1 ;}
+  from { opacity: 0; }
+  to { opacity: 100%; }
 }
 
 /* End of the popup part */
 
-/* Fort the mini pop up forthe products */
+/* For the mini pop up for the products */
 
-
-
-
-/*for the purse carousel */
+/* for the purse carousel */
 .carousel {
   position: relative;
   width: 100%;
@@ -182,6 +170,28 @@
   margin: 0;
   box-sizing: border-box;
 }
+
+/* START: Carousel navigation controls added by Gemini */
+.carousel-controls {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.carousel-btn {
+  background-color: #141414;
+  color: #ffffff;
+  border: none;
+  padding: 6px 12px;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.carousel-btn:hover {
+  opacity: 0.75;
+}
+/* END: Carousel navigation controls added by Gemini */
 
 .carousel-track {
   display: flex;
@@ -196,13 +206,12 @@
 }
 
 .slide {
-  flex: 0 0 80%;
+  flex: 0 0 320px;
   /* smaller than 100% so nearby images stay visible */
   scroll-snap-align: start;
   min-width: 220px;
-  display: block;
-  aspect-ratio: 1/1;
-  flex: 0 0 calc(25% - 6px);
+  display: flex;
+  flex-direction: column;
   height: auto;
 }
 
@@ -214,7 +223,7 @@
   object-fit: cover;
 }
 
-slide.a {
+.slide a {
   display: inline-block;
   color: black;
   text-decoration: none;
@@ -224,6 +233,50 @@ slide.a {
 .slide a:hover {
   text-decoration: underline;
 }
+
+/* START: Image hover swap effect (Armani style) */
+.slide-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: black;
+}
+
+.slide-link span {
+  margin-top: 8px;
+}
+
+.slide-link:hover span {
+  text-decoration: underline;
+}
+
+.image-hover-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.image-hover-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.image-hover-wrapper .img-hover {
+  opacity: 0;
+}
+
+.slide-link:hover .image-hover-wrapper .img-hover {
+  opacity: 1;
+  transform: scale(1.03);
+}
+/* END: Image hover swap effect */
 
 a {
   color: black;
@@ -265,48 +318,10 @@ body {
   color: white;
 }
 
-
 h1 {
   font-size: 36px;
   text-align: center;
   font-variant: small-caps;
-}
-
-
-
-/* Popup container */
-.popup {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-}
-
-/* The actual popup (appears on top) */
-.popup .popuptext {
-  visibility: hidden;
-  width: 160px;
-  background-color: #555;
-  color: #fff;
-  text-align: center;
-  border-radius: 6px;
-  padding: 8px 0;
-  position: absolute;
-  z-index: 1;
-  bottom: 125%;
-  left: 50%;
-  margin-left: -80px;
-}
-
-/* Popup arrow */
-.popup .popuptext::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  margin-left: -5px;
-  border-width: 5px;
-  border-style: solid;
-  border-color: #555 transparent transparent transparent;
 }
 
 /* Part about the pop up promo modal */
@@ -408,6 +423,18 @@ h1 {
   color: #ffffff;
 }
 
+@media screen and (max-width: 650px) {
+  .promo-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .promo-media {
+    flex: none;
+    width: 100%;
+  }
+}
+
 /* End of the promo popup part */
 
 /* site top CSS */
@@ -422,7 +449,7 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #f4f4f4;
+  background-color: var(--season-surface, #f4f4f4);
   color: #111111;
   padding: 12px 24px;
   border-bottom: 1px solid #e0e0e0;
@@ -452,79 +479,14 @@ h1 {
   text-decoration: underline;
 }
 
-/* Top black announcement bar */
-.announcement-bar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #141414;
-  color: #ffffff;
-  min-height: 36px;
-  padding: 6px 24px;
-  font-size: 12px;
-}
-
-.announcement-controls {
-  position: absolute;
-  left: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: #cccccc;
-}
-
-.announcement-counter {
-  font-size: 11px;
-  letter-spacing: 0.5px;
-}
-
-.announcement-arrow {
-  background: transparent;
-  border: none;
-  color: #ffffff;
-  font-size: 16px;
-  line-height: 1;
-  padding: 0 4px;
-  cursor: pointer;
-}
-
-.announcement-arrow:hover {
-  opacity: 0.7;
-}
-
-.announcement-text {
-  margin: 0;
-  text-align: center;
-  padding: 0 90px;
-}
-
-@media screen and (max-width: 650px) {
-  .announcement-bar {
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 14px;
-  }
-
-  .announcement-controls {
-    position: static;
-  }
-
-  .announcement-text {
-    padding: 0;
-  }
-}
-
-/* End of the top bar CSS */
-
 /* START: Main black announcement bar styles */
 .announcement-bar {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #141414;
-  color: #ffffff;
+  background-color: var(--season-bar-bg, #141414);
+  color: var(--season-bar-text, #ffffff);
   min-height: 36px;
   padding: 6px 24px;
   font-family: Arial, Helvetica, sans-serif;
@@ -593,37 +555,7 @@ h1 {
 }
 /* END: Mobile responsive styles */
 
-@media screen and (max-width: 650px) {
-  .promo-card {
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .promo-media {
-    flex: none;
-    width: 100%;
-  }
-}
-/* Add animation (fade in the popup) */
-@-webkit-keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
+/* End of the top bar CSS */
 
 body,
 html {
@@ -668,6 +600,89 @@ html {
   z-index: 2;
 }
 
+/* START: Recommended products bar styles */
+.recommended-bar {
+  padding: 28px 24px;
+  background-color: var(--season-surface, #f4f4f4);
+  border-top: 1px solid #e0e0e0;
+}
+
+.recommended-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 16px;
+}
+
+.recommended-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #111111;
+}
+
+.recommended-more {
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #111111;
+  text-decoration: underline;
+}
+
+.recommended-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.recommended-card {
+  flex: 0 0 240px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.recommended-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #111111;
+}
+
+.recommended-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f4f4f4;
+}
+
+.recommended-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.recommended-link:hover .recommended-thumb img {
+  transform: scale(1.04);
+}
+
+.recommended-label {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #111111;
+}
+
+.recommended-link:hover .recommended-label {
+  text-decoration: underline;
+}
+/* END: Recommended products bar styles */
+
 .top-bar {
   background-color: white;
   color: black;
@@ -699,6 +714,31 @@ html {
   /* Space between icons */
 }
 
+/* START: 4-column footer section using Flexbox */
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 24px;
+  background-color: #ffffff;
+  border-top: 1px solid #e0e0e0;
+}
+
+.footer-col {
+  flex: 1 1 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-col h2 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 6px;
+}
+/* END: 4-column footer section */
+
 .footer {
   background-color: black;
   color: white;
@@ -712,4 +752,12 @@ html {
   padding: 10px 20px;
   display: flex;
   justify-content: center;
+}
+
+/* Subtle styling for the cookie salutation banner — adapted from the 80-cookies exercise (ale66/learn-web) and refined with Google Gemini */
+.salutation {
+  padding: 12px 24px;
+  font-size: 13px;
+  color: #111111;
+  background-color: var(--season-surface, #f4f4f4);
 }
