@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title> Giuseppe Rambaldi Homepage </title>
+    <title>Giuseppe Rambaldi Homepage</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
@@ -13,114 +13,98 @@
 <body id="top">
 
     <!-- class site top created by Gemini -->
-<header class="site-top">
-  <!-- Top light bar with brand name -->
-  <div class="brand-bar">
-    <a href="#top" class="brand-logo">GIUSEPPE RAMBALDI</a>
-    <div class="brand-utils">
-      <a href="#stores" aria-label="Stores">Stores</a>
-      <a href="#account" aria-label="Account">Account</a>
-    </div>
-  </div>
+    <header class="site-top">
+        <!-- Top light bar with brand name -->
+        <div class="brand-bar">
+            <a href="#top" class="brand-logo">GIUSEPPE RAMBALDI</a>
+            <div class="brand-utils">
+                <a href="#stores" aria-label="Stores">Stores</a>
+                <a href="#account" aria-label="Account">Account</a>
+            </div>
+        </div>
 
-  <!-- Top black announcement bar -->
-  <div class="announcement-bar" role="region" aria-label="Announcements">
-    <div class="announcement-controls">
-      <span class="announcement-counter" id="announcementCounter">1 / 2</span>
-      <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
-      <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
-    </div>
+        <!-- Top black announcement bar -->
+        <div class="announcement-bar" role="region" aria-label="Announcements">
+            <div class="announcement-controls">
+                <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+                <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+                <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+            </div>
 
-    <p class="announcement-text" id="announcementText">
-      Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
-    </p>
-  </div>
-</header>
+            <p class="announcement-text" id="announcementText">
+                Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+            </p>
+        </div>
+    </header>
+    <!-- End of the site top -->
 
-<!-- End of the site top -->
-
-
-    <!-- The doctype tag, the head tag and the body tag come from W3C-->
-
+    <!-- The doctype tag, the head tag and the body tag come from W3C -->
     <div class="div1">
-
         <!-- HOMEWORK ABOUT MAIN PAGE -->
         <!-- MAIN PAGE -->
 
         <!-- The navigation bar originally came from W3C. I asked Google Gemini to add the links to the menu and search pages. It said how to create navigation class left and navigation class right in order to push each respective element towards the respective sides like in the original Armani site. -->
-
-        <nav class="navigationbar">
+        <nav class="navigationbar" aria-label="Main navigation">
             <div class="navigation-left">
-
-                <p>
-                    ☰
-                </p>
+                <span aria-hidden="true">☰</span>
                 <a href="index.html">Menu</a>
 
-                <p>
-                    ⌕
-                </p>
-                <a href="search.html">Search</a>
-
+                <span aria-hidden="true">⌕</span>
+                <a href="search.html" id="openSearchLink">Search</a>
             </div>
 
-
             <div class="navigation-right">
-                <a href="contacts.html"> Contacts </a>
-                <i class="fa fa-shopping-bag"></i>
+                <a href="contacts.html">Contacts</a>
+                <i class="fa fa-shopping-bag" aria-hidden="true"></i>
             </div>
         </nav>
     </div>
 
     <!-- Code that originally was created by the user Chill on stack overflow but that I asked Gemini to change. -->
-
     <div class="search-overlay" id="searchOverlay" hidden>
         <div class="search-panel-inner">
             <div class="search-top">
-                <h2>Cosa stai cercando?</h2>
-                <button type="button" id="closeSearch">Chiudi</button>
+                <h2>What are you looking for?</h2>
+                <button type="button" id="closeSearch">Close</button>
             </div>
 
             <form id="searchForm" onsubmit="return false;">
                 <input
                     type="search"
                     id="searchInput"
-                    placeholder="Cerca per prodotto, taglia o colore"
+                    placeholder="Search by product, size, or color"
                 />
             </form>
 
             <div class="brand-tabs" id="brandTabs">
-                <button type="button" class="active" data-brand="ALL">TUTTI</button>
-                <button type="button" data-brand="EMPORIO ARMANI">EMPORIO ARMANI</button>
-                <button type="button" data-brand="EA7">EA7</button>
-                <button type="button" data-brand="ARMANI EXCHANGE">ARMANI EXCHANGE</button>
+                <button type="button" class="active" data-brand="ALL">ALL</button>
+                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" data-brand="ATELIER">ATELIER</button>
+                <button type="button" data-brand="STUDIO">STUDIO</button>
             </div>
 
             <div class="products-grid" id="productsGrid"></div>
         </div>
     </div>
-
-    <!--End of the search bar overlay section -->
-
+    <!-- End of the search bar overlay section -->
 
     <!-- The popup element originally came from W3C. -->
+    <div class="popup">
+        <button type="button" class="popup-trigger" onclick="myFunction()">Click me!</button>
+        <button type="button" class="close-popup" aria-label="Close popup" onclick="closePopup()">&times;</button>
 
-    <div class="popup" onclick="myFunction()">Click me!
-        <button class="close-popup" onclick="closePopup()"> </button>
-
-
-        <span class="popuptext" id="myPopup"> A special collection of garments tailored to your style </span>
+        <span class="popuptext" id="myPopup">A special collection of garments tailored to your style</span>
         <div class="popup-gender-actions">
-            <button type="button"> Women </button>
-            <button type="button"> Men </button>
+            <a href="women-bags.html" class="popup-gender-btn">Women</a>
+            <a href="men-bags.html" class="popup-gender-btn">Men</a>
         </div>
     </div>
 
     <!-- This carousel down here is for the bags and accessories. Originally it came from W3C. Afterwards I asked Gemini to include the links to the pictures. -->
     <section class="carousel" aria-labelledby="accessories-carousel-heading">
-        <h3 id="accessories-carousel-heading" class="visuallyhidden">Giuseppe Rambaldi</h3>
-        <a href="women-bags.html"> Bags for her </a>
-        <a href="men-bags.html"> Bags for him </a>
+        <h2 id="accessories-carousel-heading" class="visuallyhidden">Giuseppe Rambaldi Accessories</h2>
+        <a href="women-bags.html">Bags for her</a>
+        <a href="men-bags.html">Bags for him</a>
 
         <!-- START: Carousel navigation buttons added by Gemini -->
         <div class="carousel-controls">
@@ -178,72 +162,66 @@
     </section>
 
     <!-- Promo pop up created by Gemini to imitate the one from the Armani website -->
-
     <div class="promo-modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
-  <div class="promo-card">
-    <button type="button" class="promo-close" id="closePromoModal" aria-label="Chiudi finestra">&times;</button>
+        <div class="promo-card">
+            <button type="button" class="promo-close" id="closePromoModal" aria-label="Close modal">&times;</button>
 
-    <div class="promo-media">
-      <img
-        src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
-        alt="Confezione regalo con nastro e dettagli"
-        loading="lazy"
-      >
+            <div class="promo-media">
+                <img
+                    src="https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=900&q=80"
+                    alt="Gift box with ribbon and details"
+                    loading="lazy"
+                >
+            </div>
+
+            <div class="promo-content">
+                <h2 id="promoTitle" class="promo-title">ALL I WANT IS G|R</h2>
+                <p class="promo-text">
+                    Tailored silhouettes, refined textures, and timeless essentials.
+                    Explore the holiday gift selection designed for every style.
+                </p>
+
+                <div class="promo-actions">
+                    <a href="men-bags.html" class="promo-btn">Men</a>
+                    <a href="women-bags.html" class="promo-btn">Women</a>
+                </div>
+            </div>
+        </div>
     </div>
-
-    <div class="promo-content">
-      <h2 id="promoTitle" class="promo-title">ALL I WANT IS A|X</h2>
-      <p class="promo-text">
-        C'è chi ama i dettagli, chi segue le ultime tendenze e chi ha uno stile tutto suo.
-        Per ognuno, un regalo da far trovare sotto l'albero. Esplora la selezione di idee regalo
-        per sorprendere ogni personalità.
-      </p>
-
-      <div class="promo-actions">
-        <a href="men-bags.html" class="promo-btn">Uomo</a>
-        <a href="women-bags.html" class="promo-btn">Donna</a>
-      </div>
-    </div>
-  </div>
-</div>
 
     <div class="hero-image">
-<div class="hero-split">
-  <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Men tailored dark suit look" loading="lazy">
-  <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Women evening runway look" loading="lazy">
-</div>
+        <div class="hero-split">
+            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Men tailored dark suit look" loading="lazy">
+            <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" alt="Women evening runway look" loading="lazy">
+        </div>
         <div class="hero-text">
-            <h1>Giuseppe Rambaldi </h1>
+            <h1>Giuseppe Rambaldi</h1>
             <p>Passion with style</p>
-            <button>Discover</button>
+            <a href="search.html" class="hero-cta">Discover</a>
         </div>
     </div>
 
     <!-- Clickable part with title and arrow -->
-
     <details>
         <summary>Explore the collection</summary>
         <div class="dropdown-content">
             <ul class="dropdown-list">
-                <li><a href="presentation.html">Giorgio Armani</a></li>
-                <li><a href="women-shoes.html">Emporio Armani</a></li>
-                <li><a href="men-shoes.html">EA7 Emporio Armani</a></li>
-                <li><a href="search.html">Armani / Casa</a></li>
-                <li><a href="contacts.html">Beauty & Profumi</a></li>
+                <li><a href="presentation.html">Giuseppe Rambaldi</a></li>
+                <li><a href="women-shoes.html">Women Footwear</a></li>
+                <li><a href="men-shoes.html">Men Footwear</a></li>
+                <li><a href="search.html">Home &amp; Objects</a></li>
+                <li><a href="contacts.html">Client Care</a></li>
             </ul>
         </div>
     </details>
 
-<!-- The hero image tag and the img search tag originally came from W3C. I asked Google Gemini to find the links to the images and apply them. -->
-
+    <!-- The hero image tag and the img search tag originally came from W3C. I asked Google Gemini to find the links to the images and apply them. -->
     <div class="hero-image">
         <img src="https://images.vs-static.com/4Dmypj-_hspjjK_71Iiocl4gaHg=/536x0:1578x1563/1900x0/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e.webp"
             alt="The charm of the festive season women's evening collection" loading="lazy">
         <div class="hero-text">
-            <h1>The charm of the festive season
-            </h1>
-
-            <button>Discover the women's collection</button>
+            <h2>The charm of the festive season</h2>
+            <a href="women-bags.html" class="hero-cta">Discover the women's collection</a>
         </div>
     </div>
 
@@ -251,9 +229,8 @@
         <img src="https://www.azafashions.com/blog/wp-content/uploads/2023/07/Horizontal-1.jpg"
             alt="The dress code of the festive season men's evening suit" loading="lazy">
         <div class="hero-text">
-            <h1>The dress code of the festive season</h1>
-            <p></p>
-            <button>Discover the men's collection</button>
+            <h2>The dress code of the festive season</h2>
+            <a href="men-bags.html" class="hero-cta">Discover the men's collection</a>
         </div>
     </div>
 
@@ -261,9 +238,8 @@
         <img src="https://ilziyokwyxmiwigugrcl.supabase.co/storage/v1/object/public/admin-uploads/stories/1791446282079-71pqx1s.png"
             alt="Our table selection festive dining table setting" loading="lazy">
         <div class="hero-text">
-            <h1>Our table selection</h1>
-            <p></p>
-            <button>Discover the collection</button>
+            <h2>Our table selection</h2>
+            <a href="search.html" class="hero-cta">Discover the collection</a>
         </div>
     </div>
 
@@ -345,26 +321,25 @@
 
     <div class="top-bar">
         <div class="social-icons">
-            <p> Follow us on: </p>
-            <i class="fa fa-facebook-f"></i>
-            <i class="fa fa-instagram"></i>
-            <i class="fa fa-youtube-play"></i>
+            <p>Follow us on:</p>
+            <i class="fa fa-facebook-f" aria-hidden="true"></i>
+            <i class="fa fa-instagram" aria-hidden="true"></i>
+            <i class="fa fa-youtube-play" aria-hidden="true"></i>
         </div>
 
-        <!-- The original social media and payment icons come from  W3C. They don't work since there are no real social media acccounts since the subject of the site (Giuseppe Rambaldi) is not real. At first the icons didn't appear and so I asked Google Gemini to give me the link to Fontawesome to put in the link section. -->
+        <!-- The original social media and payment icons come from W3C. They don't work since there are no real social media accounts since the subject of the site (Giuseppe Rambaldi) is not real. At first the icons didn't appear and so I asked Google Gemini to give me the link to Fontawesome to put in the link section. -->
         <!-- The div element comes from W3C -->
 
         <div class="payment-icons">
-            <i class="fa fa-cc-paypal"></i>
-            <i class="fa fa-cc-mastercard"></i>
-            <i class="fa fa-cc-visa"></i>
+            <i class="fa fa-cc-paypal" aria-hidden="true"></i>
+            <i class="fa fa-cc-mastercard" aria-hidden="true"></i>
+            <i class="fa fa-cc-visa" aria-hidden="true"></i>
         </div>
     </div>
 
     <!-- The footer element originally came from W3C. Gemini told me how to implement the footer class in order to put a black background. It also told me how put the words on the left. -->
-
     <footer class="footer">
-        Copyright @ 2026 Giuseppe Rambaldi - All rights reserved <br>
+        Copyright &copy; 2026 Giuseppe Rambaldi - All rights reserved
     </footer>
     <!-- I chose a color scheme with light grey, dark grey and ... because it fitted the elegant atmosphere of an elegant website -->
 
