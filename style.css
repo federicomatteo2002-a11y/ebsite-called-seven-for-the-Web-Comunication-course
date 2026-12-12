@@ -615,6 +615,8 @@ h1 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   box-sizing: border-box;
+  overflow: hidden;
+  max-width: 100%;
   transition: background-color 300ms ease, color 300ms ease;
 }
 /* END: Main black announcement bar styles */
@@ -972,3 +974,35 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
   font-weight: normal;
 }
 /* END: Subtle A/B group A refinement */
+
+/* Rifinitura schermi piccoli (smartphone) */
+@media screen and (max-width: 600px) {
+  .hero-image {
+    height: 360px;
+  }
+
+  .hero-split {
+    flex-direction: column;
+  }
+
+  .hero-split img {
+    width: 100%;
+    height: 50%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .brand-bar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-utils {
+    gap: 12px;
+  }
+}
