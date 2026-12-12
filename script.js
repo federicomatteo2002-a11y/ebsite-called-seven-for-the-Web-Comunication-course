@@ -389,3 +389,58 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 // END: Seasonal color theme
+
+// START: Simple A/B testing variant with cookie persistence
+// Origin: Ale66's GitHub repository (84-ab-testing), modified by Google Gemini
+const AB_GROUP_COOKIE_NAME = "rambaldi_ab_group";
+
+function randAssign() {
+  // Import pre-made functions in the Math library
+  // guess a random number between 0
+  // (inclusive), and 1 (exclusive)
+
+  const myrand = Math.random();
+
+  // half of the times (more or less) the
+  // guessed number will be below 0.5:
+  if (myrand >= 0.5) {
+    return "A";
+  } else {
+    return "B";
+  }
+}
+
+function assignAbGroup() {
+  if (typeof getCookie === "function") {
+    const existingGroup = getCookie(AB_GROUP_COOKIE_NAME);
+    if (existingGroup === "A" || existingGroup === "B") {
+      return existingGroup;
+    }
+  }
+
+  const assignedGroup = randAssign();
+  if (typeof setCookie === "function") {
+    setCookie(AB_GROUP_COOKIE_NAME, assignedGroup, 30);
+  }
+  return assignedGroup;
+}
+
+function applyAbVariant(group) {
+  document.documentElement.dataset.abGroup = group;
+
+  const ctaLink = document.querySelector(".hero-text .hero-cta");
+  if (ctaLink) {
+    ctaLink.textContent = group === "A" ? "Discover the collection" : "Discover";
+  }
+
+  const statusEl = document.getElementById("abTestStatus");
+  if (statusEl) {
+    statusEl.textContent = `A/B test group: ${group} — active CTA: "${ctaLink ? ctaLink.textContent : "Discover"}"`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const activeGroup = assignAbGroup();
+  applyAbVariant(activeGroup);
+});
+// END: Simple A/B testing variant with cookie persistence
