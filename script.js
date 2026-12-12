@@ -310,9 +310,9 @@ document.addEventListener("DOMContentLoaded", function () {
 const SEASON_THEMES = {
   default: {
     name: "default",
-    barBg: "#141414",
+    barBg: "#0d6efd",
     barText: "#ffffff",
-    surfaceTint: "#f4f4f4"
+    surfaceTint: "#f8fafc"
   },
   winter: {
     name: "winter",
@@ -340,15 +340,15 @@ const SEASON_THEMES = {
   },
   blackfriday: {
     name: "blackfriday",
-    barBg: "#0b0b0b",
-    barText: "#f5f5f5",
-    surfaceTint: "#eaeaea"
+    barBg: "#111111",
+    barText: "#f3f3f5",
+    surfaceTint: "#0b0b0d"
   },
   christmas: {
     name: "christmas",
-    barBg: "#5a141c",
-    barText: "#fffaf5",
-    surfaceTint: "#f9f1ef"
+    barBg: "#8a0000",
+    barText: "#ffdca6",
+    surfaceTint: "#fff7f7"
   }
 };
 
