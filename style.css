@@ -934,3 +934,11 @@ html {
   opacity: 0.85;
 }
 /* END: Manual seasonal theme buttons styling */
+
+/* START: Subtle A/B group A refinement using descendant combinator and ::after pseudo-element */
+/* Origin: ale66/learn-web advanced CSS notes, modified by Google Gemini */
+html[data-ab-group="A"] .hero-text .hero-cta::after {
+  content: " \2192";
+  font-weight: normal;
+}
+/* END: Subtle A/B group A refinement */
