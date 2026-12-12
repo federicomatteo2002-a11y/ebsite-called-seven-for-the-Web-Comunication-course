@@ -24,6 +24,7 @@
         </div>
 
         <!-- Top black announcement bar -->
+        <!-- Moving announcement bar ticker created with Google Gemini -->
         <div class="announcement-bar" role="region" aria-label="Announcements">
             <div class="announcement-controls">
                 <span class="announcement-counter" id="announcementCounter">1 / 2</span>
@@ -31,9 +32,16 @@
                 <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
             </div>
 
-            <p class="announcement-text" id="announcementText">
-                Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
-            </p>
+            <div class="announcement-viewport">
+                <div class="announcement-marquee">
+                    <p class="announcement-text" id="announcementText">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                    <p class="announcement-text" aria-hidden="true">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                </div>
+            </div>
         </div>
     </header>
     <!-- End of the site top -->
@@ -98,18 +106,6 @@
         </div>
     </div>
     <!-- End of the search bar overlay section -->
-
-    <!-- The popup element originally came from W3C. -->
-    <div class="popup">
-        <button type="button" class="popup-trigger" onclick="myFunction()">Click me!</button>
-        <button type="button" class="close-popup" aria-label="Close popup" onclick="closePopup()">&times;</button>
-
-        <span class="popuptext" id="myPopup">A special collection of garments tailored to your style</span>
-        <div class="popup-gender-actions">
-            <a href="#accessories-carousel-heading" class="popup-gender-btn">Women</a>
-            <a href="#accessories-carousel-heading" class="popup-gender-btn">Men</a>
-        </div>
-    </div>
 
     <!-- This carousel down here is for the bags and accessories. Originally it came from W3C. Afterwards I asked Gemini to include the links to the pictures. -->
     <section class="carousel" aria-labelledby="accessories-carousel-heading">
@@ -191,11 +187,6 @@
                     Tailored silhouettes, refined textures, and timeless essentials.
                     Explore the holiday gift selection designed for every style.
                 </p>
-
-                <div class="promo-actions">
-                    <a href="#recommended-heading" class="promo-btn">Men</a>
-                    <a href="#recommended-heading" class="promo-btn">Women</a>
-                </div>
             </div>
         </div>
     </div>
