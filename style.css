@@ -598,6 +598,7 @@ h1 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   box-sizing: border-box;
+  transition: background-color 300ms ease, color 300ms ease;
 }
 /* END: Main black announcement bar styles */
 
@@ -623,7 +624,7 @@ h1 {
 .announcement-arrow {
   background: transparent;
   border: none;
-  color: #ffffff;
+  color: var(--season-bar-text, #ffffff);
   font-size: 16px;
   line-height: 1;
   padding: 0 4px;
@@ -908,4 +909,28 @@ html {
   font-size: 13px;
   color: #111111;
   background-color: var(--season-surface, #f4f4f4);
+  transition: background-color 300ms ease, color 300ms ease;
 }
+
+/* START: Manual seasonal theme buttons styling (adapted from seasonal-styles.css and refined with Google Gemini) */
+#seasonControls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-season-btn] {
+  background-color: var(--season-bar-bg, #141414);
+  color: var(--season-bar-text, #ffffff);
+  border: 1px solid var(--season-bar-bg, #141414);
+  padding: 6px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 250ms ease, color 250ms ease, opacity 200ms ease;
+}
+
+[data-season-btn]:hover {
+  opacity: 0.85;
+}
+/* END: Manual seasonal theme buttons styling */
