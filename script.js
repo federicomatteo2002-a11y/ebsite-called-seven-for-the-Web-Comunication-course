@@ -211,12 +211,20 @@ const BG_COOKIE_NAME = "rambaldi_bg_color";
 const USER_COOKIE_NAME = "rambaldi_username";
 const SEASON_COOKIE_NAME = "rambaldi_season_theme";
 
+function getCookiePath() {
+  const pathname = window.location.pathname || "/";
+  if (pathname.endsWith("/")) return pathname;
+  const lastSlash = pathname.lastIndexOf("/");
+  return lastSlash > 0 ? pathname.slice(0, lastSlash + 1) : "/";
+}
+
 function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
   const d = new Date();
   const now = d.getTime();
   d.setTime(now + (cookie_validity_in_days * 24 * 60 * 60 * 1000));
   const expires = "expires=" + d.toUTCString();
-  document.cookie = cookie_name + "=" + encodeURIComponent(cookie_value) + ";" + expires + ";path=/;SameSite=Lax";
+  const cookiePath = getCookiePath();
+  document.cookie = cookie_name + "=" + encodeURIComponent(cookie_value) + ";" + expires + ";path=" + cookiePath + ";SameSite=Lax";
   console.log("ok, I'm setting:", cookie_name, "=", cookie_value);
 }
 
@@ -342,7 +350,7 @@ const SEASON_THEMES = {
     name: "blackfriday",
     barBg: "#111111",
     barText: "#f3f3f5",
-    surfaceTint: "#0b0b0d"
+    surfaceTint: "#f2f2f4"
   },
   christmas: {
     name: "christmas",
