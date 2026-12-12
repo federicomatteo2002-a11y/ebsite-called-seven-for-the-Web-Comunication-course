@@ -205,57 +205,11 @@ document.addEventListener("DOMContentLoaded", function () {
   startAutoRotate();
 });
 
-// START: Seasonal color theme based on current month
-// Created with Google Gemini to apply seasonal CSS custom properties
-(function applySeasonalTheme() {
-  const month = new Date().getMonth() + 1; // 1 = Gennaio ... 12 = Dicembre
-  const root = document.documentElement;
-
-  // Tema predefinito: Inverno (Dicembre, Gennaio, Febbraio)
-  let theme = {
-    name: "winter",
-    barBg: "#141414",
-    barText: "#ffffff",
-    surfaceTint: "#f4f4f4"
-  };
-
-  if (month >= 3 && month <= 5) {
-    // Primavera (Marzo, Aprile, Maggio)
-    theme = {
-      name: "spring",
-      barBg: "#1f3329",
-      barText: "#f5f7f5",
-      surfaceTint: "#f2f5f2"
-    };
-  } else if (month >= 6 && month <= 8) {
-    // Estate (Giugno, Luglio, Agosto)
-    theme = {
-      name: "summer",
-      barBg: "#162636",
-      barText: "#ffffff",
-      surfaceTint: "#f3f6f9"
-    };
-  } else if (month >= 9 && month <= 11) {
-    // Autunno (Settembre, Ottobre, Novembre)
-    theme = {
-      name: "autumn",
-      barBg: "#332219",
-      barText: "#faf6f3",
-      surfaceTint: "#f7f3ef"
-    };
-  }
-
-  root.dataset.season = theme.name;
-  root.style.setProperty("--season-bar-bg", theme.barBg);
-  root.style.setProperty("--season-bar-text", theme.barText);
-  root.style.setProperty("--season-surface", theme.surfaceTint);
-})();
-// END: Seasonal color theme
-
 // START: Cookies for username and background color preference (80-cookies)
 // From lesson 80 of Ale66's repository, adapted by Gemini
 const BG_COOKIE_NAME = "rambaldi_bg_color";
 const USER_COOKIE_NAME = "rambaldi_username";
+const SEASON_COOKIE_NAME = "rambaldi_season_theme";
 
 function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
   const d = new Date();
@@ -350,3 +304,88 @@ document.addEventListener("DOMContentLoaded", function () {
   renderSalutation();
 });
 // END: Cookies for username and background color preference
+
+// START: Seasonal color theme (automatic by month + manual switcher)
+// Adapted from the seasonal theme lesson (Ale66) and refined with Google Gemini
+const SEASON_THEMES = {
+  default: {
+    name: "default",
+    barBg: "#141414",
+    barText: "#ffffff",
+    surfaceTint: "#f4f4f4"
+  },
+  winter: {
+    name: "winter",
+    barBg: "#141414",
+    barText: "#ffffff",
+    surfaceTint: "#f4f4f4"
+  },
+  spring: {
+    name: "spring",
+    barBg: "#1f3329",
+    barText: "#f5f7f5",
+    surfaceTint: "#f2f5f2"
+  },
+  summer: {
+    name: "summer",
+    barBg: "#162636",
+    barText: "#ffffff",
+    surfaceTint: "#f3f6f9"
+  },
+  autumn: {
+    name: "autumn",
+    barBg: "#332219",
+    barText: "#faf6f3",
+    surfaceTint: "#f7f3ef"
+  },
+  blackfriday: {
+    name: "blackfriday",
+    barBg: "#0b0b0b",
+    barText: "#f5f5f5",
+    surfaceTint: "#eaeaea"
+  },
+  christmas: {
+    name: "christmas",
+    barBg: "#5a141c",
+    barText: "#fffaf5",
+    surfaceTint: "#f9f1ef"
+  }
+};
+
+function getAutomaticSeasonName() {
+  const month = new Date().getMonth() + 1;
+  if (month >= 3 && month <= 5) return "spring";
+  if (month >= 6 && month <= 8) return "summer";
+  if (month >= 9 && month <= 11) return "autumn";
+  return "winter";
+}
+
+function applySeasonTheme(seasonKey) {
+  const root = document.documentElement;
+  const theme = SEASON_THEMES[seasonKey] || SEASON_THEMES[getAutomaticSeasonName()] || SEASON_THEMES.default;
+
+  root.dataset.season = theme.name;
+  root.style.setProperty("--season-bar-bg", theme.barBg);
+  root.style.setProperty("--season-bar-text", theme.barText);
+  root.style.setProperty("--season-surface", theme.surfaceTint);
+}
+
+window.changeSeason = function (seasonKey) {
+  if (!SEASON_THEMES[seasonKey]) return;
+  applySeasonTheme(seasonKey);
+  setCookie(SEASON_COOKIE_NAME, seasonKey, 30);
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+  const savedSeason = getCookie(SEASON_COOKIE_NAME);
+  applySeasonTheme(savedSeason || getAutomaticSeasonName());
+
+  const buttons = document.querySelectorAll("[data-season-btn]");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetSeason = btn.getAttribute("data-season-btn");
+      window.changeSeason(targetSeason);
+    });
+  });
+});
+// END: Seasonal color theme
