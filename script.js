@@ -132,6 +132,79 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 
+/* Announcement bar switcher with auto-rotate created with Google Gemini */
+document.addEventListener("DOMContentLoaded", function () {
+  const announcements = [
+    "Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027",
+    "Complimentary delivery and exclusive seasonal selection on Giuseppe Rambaldi"
+  ];
+
+  const barEl = document.querySelector(".announcement-bar");
+  const counterEl = document.getElementById("announcementCounter");
+  const prevBtn = document.getElementById("prevAnnouncement");
+  const nextBtn = document.getElementById("nextAnnouncement");
+  const textEls = document.querySelectorAll(".announcement-marquee .announcement-text");
+
+  if (!textEls.length || announcements.length === 0) return;
+
+  let currentIndex = 0;
+  let autoTimer = null;
+
+  function renderAnnouncement() {
+    const message = announcements[currentIndex];
+    textEls.forEach(function (el) {
+      el.textContent = message;
+    });
+    if (counterEl) {
+      counterEl.textContent = `${currentIndex + 1} / ${announcements.length}`;
+    }
+  }
+
+  function showNextAnnouncement() {
+    currentIndex = (currentIndex + 1) % announcements.length;
+    renderAnnouncement();
+  }
+
+  function showPrevAnnouncement() {
+    currentIndex = (currentIndex - 1 + announcements.length) % announcements.length;
+    renderAnnouncement();
+  }
+
+  function startAutoRotate() {
+    stopAutoRotate();
+    autoTimer = window.setInterval(showNextAnnouncement, 6000);
+  }
+
+  function stopAutoRotate() {
+    if (autoTimer !== null) {
+      window.clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", function () {
+      showPrevAnnouncement();
+      startAutoRotate();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", function () {
+      showNextAnnouncement();
+      startAutoRotate();
+    });
+  }
+
+  if (barEl) {
+    barEl.addEventListener("mouseenter", stopAutoRotate);
+    barEl.addEventListener("mouseleave", startAutoRotate);
+  }
+
+  renderAnnouncement();
+  startAutoRotate();
+});
+
 // START: Seasonal color theme based on current month
 // Created with Google Gemini to apply seasonal CSS custom properties
 (function applySeasonalTheme() {
