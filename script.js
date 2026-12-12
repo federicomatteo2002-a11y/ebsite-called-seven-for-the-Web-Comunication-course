@@ -252,23 +252,30 @@ document.addEventListener("DOMContentLoaded", function () {
 })();
 // END: Seasonal color theme
 
-// START: Background color preference cookie (80-cookies)
-// Based on the 80-cookies course exercise (ale66/learn-web) and adapted with Google Gemini
+// START: Cookies for username and background color preference (80-cookies)
+// From lesson 80 of Ale66's repository, adapted by Gemini
 const BG_COOKIE_NAME = "rambaldi_bg_color";
+const USER_COOKIE_NAME = "rambaldi_username";
 
-function setBgColorCookie(colorValue, days = 30) {
-  const safeColor = encodeURIComponent(colorValue);
-  const maxAge = days * 24 * 60 * 60;
-  document.cookie = `${BG_COOKIE_NAME}=${safeColor}; max-age=${maxAge}; path=/; SameSite=Lax`;
+function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
+  const d = new Date();
+  const now = d.getTime();
+  d.setTime(now + (cookie_validity_in_days * 24 * 60 * 60 * 1000));
+  const expires = "expires=" + d.toUTCString();
+  document.cookie = cookie_name + "=" + encodeURIComponent(cookie_value) + ";" + expires + ";path=/;SameSite=Lax";
+  console.log("ok, I'm setting:", cookie_name, "=", cookie_value);
 }
 
-function getBgColorCookie() {
-  const prefix = `${BG_COOKIE_NAME}=`;
-  const parts = document.cookie.split(";");
-  for (let i = 0; i < parts.length; i += 1) {
-    const cookie = parts[i].trim();
-    if (cookie.indexOf(prefix) === 0) {
-      return decodeURIComponent(cookie.substring(prefix.length));
+function getCookie(cname) {
+  const name = cname + "=";
+  const ca = document.cookie.split(";");
+  for (let i = 0; i < ca.length; i += 1) {
+    let c = ca[i];
+    while (c.charAt(0) === " ") {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) === 0) {
+      return decodeURIComponent(c.substring(name.length, c.length));
     }
   }
   return "";
@@ -287,41 +294,59 @@ function applySavedBackgroundColor(colorValue) {
   document.body.style.backgroundColor = colorValue.trim();
 }
 
-// Esposta anche per eventuale uso da console o controlli esterni
 window.setBackgroundPreference = function (colorValue) {
   if (!isValidCssColor(colorValue)) {
     console.warn("Colore non valido per il cookie di sfondo:", colorValue);
     return;
   }
   applySavedBackgroundColor(colorValue);
-  setBgColorCookie(colorValue);
-  console.log("Preferenza sfondo salvata nel cookie:", colorValue);
+  setCookie(BG_COOKIE_NAME, colorValue, 30);
 };
 
-document.addEventListener("DOMContentLoaded", function () {
-  const savedColor = getBgColorCookie();
-  console.log("Cookie sfondo letto all'avvio:", savedColor || "(nessuno)");
+window.setUsernamePreference = function (usernameValue) {
+  const cleanName = (usernameValue || "").trim();
+  if (!cleanName) return;
+  setCookie(USER_COOKIE_NAME, cleanName, 1);
+  renderSalutation();
+};
 
+function renderSalutation() {
+  const salutation = document.getElementById("salutation");
+  if (!salutation) return;
+
+  const savedUser = getCookie(USER_COOKIE_NAME);
+  const savedColor = getCookie(BG_COOKIE_NAME);
+
+  if (savedUser && savedColor) {
+    salutation.textContent = `Hello ${savedUser}, good to see you again! Saved background: ${savedColor}`;
+  } else if (savedUser) {
+    salutation.textContent = `Hello ${savedUser}, good to see you again!`;
+  } else if (savedColor) {
+    salutation.textContent = `Welcome back — saved background: ${savedColor}`;
+  } else {
+    salutation.textContent = "First visit — default background applied.";
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  console.log("Now, the available cookies are:", document.cookie);
+
+  const savedColor = getCookie(BG_COOKIE_NAME);
   if (savedColor) {
     applySavedBackgroundColor(savedColor);
   }
 
   const picker = document.getElementById("bgColorPicker");
-  const salutation = document.getElementById("salutation");
-
   if (picker) {
     if (savedColor && /^#[0-9a-fA-F]{6}$/.test(savedColor.trim())) {
       picker.value = savedColor.trim();
     }
     picker.addEventListener("input", function (event) {
       window.setBackgroundPreference(event.target.value);
+      renderSalutation();
     });
   }
 
-  if (salutation) {
-    salutation.textContent = savedColor
-      ? `Welcome back — saved background: ${savedColor}`
-      : "First visit — default background applied.";
-  }
+  renderSalutation();
 });
-// END: Background color preference cookie
+// END: Cookies for username and background color preference
