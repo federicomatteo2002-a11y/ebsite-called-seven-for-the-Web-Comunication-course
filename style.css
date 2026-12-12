@@ -643,6 +643,43 @@ h1 {
 }
 /* END: Announcement text styles */
 
+/* Moving announcement bar ticker (reverse direction) created with Google Gemini */
+.announcement-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0 110px;
+  box-sizing: border-box;
+}
+
+.announcement-marquee {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: announcement-scroll-reverse 18s linear infinite;
+}
+
+.announcement-bar:hover .announcement-marquee {
+  animation-play-state: paused;
+}
+
+.announcement-marquee .announcement-text {
+  flex: 0 0 auto;
+  padding: 0 48px 0 0;
+  margin: 0;
+  white-space: nowrap;
+}
+
+@keyframes announcement-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 /* START: Mobile responsive styles */
 @media screen and (max-width: 650px) {
   .announcement-bar {
@@ -653,6 +690,11 @@ h1 {
 
   .announcement-controls {
     position: static;
+  }
+
+  .announcement-viewport {
+    width: 100%;
+    padding: 0;
   }
 
   .announcement-text {
