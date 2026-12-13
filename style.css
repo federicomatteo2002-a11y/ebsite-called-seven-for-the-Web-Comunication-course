@@ -1,6 +1,11 @@
 /* CSS OF THE MAIN PAGE */
 
-html,
+html {
+  min-height: 100%;
+  margin: 0;
+  max-width: 100%;
+}
+
 body {
   min-height: 100%;
   margin: 0;
