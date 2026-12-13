@@ -1,23 +1,6 @@
 /* JAVASCRIPT OF THE MAIN PAGE */
-/* Script for the pop up timer */
-/* Adapted from W3Schools how-to popup pattern and refined with Google Gemini */
-setTimeout(function () {
-  const popup = document.getElementById("myPopup");
-  if (popup) {
-    popup.classList.add("show");
-  }
-}, 3000);
-
-/* Adapted from W3Schools how-to popup pattern and refined with Google Gemini */
-function closePopup() {
-  const popup = document.getElementById("myPopup");
-  if (popup) {
-    popup.classList.remove("show");
-  }
-}
 
 /* Code given by Gemini to make the navigation bar change color when scrolling down the page. */
-
 const navbar = document.querySelector(".navigationbar");
 
 window.addEventListener("scroll", () => {
@@ -30,7 +13,6 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 
 /* Search overlay open and close */
-
 document.addEventListener("DOMContentLoaded", function () {
   const searchOverlay = document.getElementById("searchOverlay");
   const searchInput = document.getElementById("searchInput");
@@ -62,18 +44,22 @@ document.addEventListener("DOMContentLoaded", function () {
   if (closeSearch) {
     closeSearch.addEventListener("click", closeSearchOverlay);
   }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !searchOverlay.hidden) {
+      closeSearchOverlay();
+    }
+  });
 });
 
-/* Javascript for the promo modal  */
+/* Javascript for the promo modal */
 /* Created with Google Gemini for the promotional modal window */
-
 document.addEventListener("DOMContentLoaded", function () {
   const promoModal = document.getElementById("promoModal");
   const closePromoModal = document.getElementById("closePromoModal");
 
   if (!promoModal) return;
 
-  // Mostra la finestra (puoi collegarla a un pulsante o aprirla al caricamento)
   function openModal() {
     promoModal.classList.add("is-open");
   }
@@ -82,16 +68,20 @@ document.addEventListener("DOMContentLoaded", function () {
     promoModal.classList.remove("is-open");
   }
 
-  // Esempio: apertura automatica dopo un breve istante (rimuovilo se preferisci aprirla da un bottone)
   openModal();
 
   if (closePromoModal) {
     closePromoModal.addEventListener("click", closeModal);
   }
 
-  // Chiude se clicchi sullo sfondo scuro fuori dalla card
   promoModal.addEventListener("click", function (event) {
     if (event.target === promoModal) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && promoModal.classList.contains("is-open")) {
       closeModal();
     }
   });
@@ -101,10 +91,10 @@ document.addEventListener("DOMContentLoaded", function () {
 // Created with Google Gemini for horizontal track scrolling
 (function () {
   const track = document.getElementById("carouselTrack");
-  const prevBtn = document.getElementById("carouselPrev");
-  const nextBtn = document.getElementById("carouselNext");
+  const carouselPrevBtn = document.getElementById("carouselPrev");
+  const carouselNextBtn = document.getElementById("carouselNext");
 
-  if (!track || !prevBtn || !nextBtn) {
+  if (!track || !carouselPrevBtn || !carouselNextBtn) {
     return;
   }
 
@@ -117,14 +107,14 @@ document.addEventListener("DOMContentLoaded", function () {
     return firstSlide.getBoundingClientRect().width + gap;
   }
 
-  prevBtn.addEventListener("click", function () {
+  carouselPrevBtn.addEventListener("click", function () {
     track.scrollBy({
       left: -getScrollStep(),
       behavior: "smooth"
     });
   });
 
-  nextBtn.addEventListener("click", function () {
+  carouselNextBtn.addEventListener("click", function () {
     track.scrollBy({
       left: getScrollStep(),
       behavior: "smooth"
@@ -141,8 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
   const barEl = document.querySelector(".announcement-bar");
   const counterEl = document.getElementById("announcementCounter");
-  const prevBtn = document.getElementById("prevAnnouncement");
-  const nextBtn = document.getElementById("nextAnnouncement");
+  const prevAnnouncementBtn = document.getElementById("prevAnnouncement");
+  const nextAnnouncementBtn = document.getElementById("nextAnnouncement");
   const textEls = document.querySelectorAll(".announcement-marquee .announcement-text");
 
   if (!textEls.length || announcements.length === 0) return;
@@ -182,15 +172,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  if (prevBtn) {
-    prevBtn.addEventListener("click", function () {
+  if (prevAnnouncementBtn) {
+    prevAnnouncementBtn.addEventListener("click", function () {
       showPrevAnnouncement();
       startAutoRotate();
     });
   }
 
-  if (nextBtn) {
-    nextBtn.addEventListener("click", function () {
+  if (nextAnnouncementBtn) {
+    nextAnnouncementBtn.addEventListener("click", function () {
       showNextAnnouncement();
       startAutoRotate();
     });
