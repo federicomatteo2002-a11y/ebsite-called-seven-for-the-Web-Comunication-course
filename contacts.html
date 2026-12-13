@@ -137,7 +137,7 @@
 
     <!-- Hero section adapted from W3C with Google Gemini -->
     <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&q=60&w=3000&auto=format&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+        <img src="https://images.unsplash.com/photo-1788800602386-c8b87d386c5d?fm=jpg&amp;q=60&amp;w=3000&amp;auto=format&amp;ixlib=rb-4.1.0&amp;ixid=NHwxMjA3fDA%3D"
             alt="Giuseppe Rambaldi client care">
         <div class="hero-text">
             <h1>Contacts</h1>
@@ -146,8 +146,18 @@
         </div>
     </div>
 
-    <!-- Horizontal divider tag from W3C, adapted with Google Gemini -->
-    <hr>
+    <!-- Clickable part with title and arrow; details/summary from W3C and adapted with Google Gemini -->
+    <details>
+        <summary>Support hours &amp; quick links</summary>
+        <div class="dropdown-content">
+            <ul class="dropdown-list">
+                <li><a href="contacts.html">Client Care Desk: Mon–Fri 09:30–18:30 CET</a></li>
+                <li><a href="returns.html">Returns &amp; Delivery Policy</a></li>
+                <li><a href="stores.html">Boutique Locations &amp; Hours</a></li>
+                <li><a href="account.html">Account &amp; Orders</a></li>
+            </ul>
+        </div>
+    </details>
 
     <!-- Accessible contact form created with W3C form elements and Google Gemini -->
     <section class="recommended-bar" aria-labelledby="contact-form-heading">
