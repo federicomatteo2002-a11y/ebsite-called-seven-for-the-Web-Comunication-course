@@ -127,7 +127,6 @@
 }
 
 .gallery__item {
-  background-color: #ccc;
   width: 50%;
   flex-basis: 50%;
   max-width: 50%;
@@ -246,7 +245,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background-color: #f4f4f4;
+  background-color: transparent;
 }
 
 .image-hover-wrapper img {
@@ -285,7 +284,6 @@ body,
 html {
   min-height: 100%;
   margin: 0;
-  background-color: white;
 }
 
 h1 {
@@ -315,7 +313,6 @@ h1 {
   display: flex;
   max-width: 780px;
   width: 100%;
-  background-color: #e6e4e2;
   color: #222222;
   border: 1px solid #b8b5b2;
   padding: 18px;
@@ -390,7 +387,6 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--season-surface, #f4f4f4);
   color: #111111;
   padding: 12px 24px;
   border-bottom: 1px solid #e0e0e0;
@@ -426,8 +422,6 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--season-bar-bg, #141414);
-  color: var(--season-bar-text, #ffffff);
   min-height: 36px;
   padding: 6px 24px;
   font-family: Arial, Helvetica, sans-serif;
@@ -456,7 +450,6 @@ h1 {
 .announcement-arrow {
   background: transparent;
   border: none;
-  color: var(--season-bar-text, #ffffff);
   font-size: 16px;
   line-height: 1;
   padding: 0 4px;
@@ -553,7 +546,6 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
   z-index: 1;
 }
 
@@ -585,7 +577,6 @@ h1 {
 /* START: Recommended products bar styles */
 .recommended-bar {
   padding: 28px 24px;
-  background-color: var(--season-surface, #f4f4f4);
   border-top: 1px solid #e0e0e0;
 }
 
@@ -622,7 +613,6 @@ h1 {
 
 .recommended-card {
   flex: 0 0 240px;
-  background-color: #ffffff;
   border: 1px solid #e0e0e0;
   padding: 10px;
   box-sizing: border-box;
@@ -639,7 +629,6 @@ h1 {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: #f4f4f4;
 }
 
 .recommended-thumb img {
@@ -667,7 +656,6 @@ h1 {
 
 /* Social & payment bar — origin: W3C structure adapted with Google Gemini */
 .top-bar {
-  background-color: white;
   color: black;
   padding: 16px 24px;
   align-items: center;
@@ -677,7 +665,6 @@ h1 {
 }
 
 .social-icons {
-  background-color: white;
   color: black;
   display: flex;
   justify-content: flex-start;
@@ -686,7 +673,6 @@ h1 {
 }
 
 .payment-icons {
-  background-color: white;
   color: black;
   display: flex;
   justify-content: flex-end;
@@ -700,7 +686,6 @@ h1 {
   flex-wrap: wrap;
   gap: 24px;
   padding: 24px;
-  background-color: #ffffff;
   border-top: 1px solid #e0e0e0;
 }
 
@@ -721,13 +706,10 @@ h1 {
 
 /* Bottom footer and return link — origin: adapted from W3C with Google Gemini */
 .footer {
-  background-color: black;
-  color: white;
   padding: 10px 20px;
 }
 
 .return-banner {
-  background-color: white;
   color: black;
   align-items: center;
   padding: 10px 20px;
@@ -740,7 +722,6 @@ h1 {
   padding: 12px 24px;
   font-size: 13px;
   color: #111111;
-  background-color: var(--season-surface, #f4f4f4);
   transition: background-color 300ms ease, color 300ms ease;
 }
 
@@ -752,9 +733,7 @@ h1 {
 }
 
 [data-season-btn] {
-  background-color: var(--season-bar-bg, #141414);
-  color: var(--season-bar-text, #ffffff);
-  border: 1px solid var(--season-bar-bg, #141414);
+  border: 1px solid #141414;
   padding: 6px 12px;
   font-size: 12px;
   cursor: pointer;
@@ -900,7 +879,6 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background-color: #f3f3f3;
 }
 
 .search-gallery__media img {
