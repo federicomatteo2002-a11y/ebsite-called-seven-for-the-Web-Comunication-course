@@ -299,24 +299,29 @@
     </section>
     <!-- END: Recommended products section -->
 
-    <!-- proveniente dalla lezione 80 del repository di Ale66 but adapted by Gemini -->
-    <div id="salutation" class="salutation"></div>
-    <div class="salutation">
-        <label for="bgColorPicker">Background color:</label>
-        <input type="color" id="bgColorPicker" value="#ffffff">
-    </div>
+    <!-- Discreet collapsible panel for cookie, theme, and A/B test controls -->
+    <details class="site-preferences">
+        <summary>Site preferences &amp; Demo controls</summary>
 
-    <!-- Manual seasonal theme switcher adapted from the seasonal theme lesson (Ale66) and refined with Google Gemini -->
-    <div class="salutation" id="seasonControls" aria-label="Seasonal theme controls">
-        <span>Seasonal theme:</span>
-        <button type="button" data-season-btn="default">Default</button>
-        <button type="button" data-season-btn="blackfriday">Black Friday</button>
-        <button type="button" data-season-btn="christmas">Christmas</button>
-    </div>
+        <!-- proveniente dalla lezione 80 del repository di Ale66 but adapted by Gemini -->
+        <div id="salutation" class="salutation"></div>
+        <div class="salutation">
+            <label for="bgColorPicker">Background color:</label>
+            <input type="color" id="bgColorPicker" value="#ffffff">
+        </div>
 
-    <!-- START: A/B test status banner (Origin: Ale66's GitHub repository 84-ab-testing, modified by Google Gemini) -->
-    <div class="salutation" id="abTestStatus" aria-label="A/B test variant status"></div>
-    <!-- END: A/B test status banner -->
+        <!-- Manual seasonal theme switcher adapted from the seasonal theme lesson (Ale66) and refined with Google Gemini -->
+        <div class="salutation" id="seasonControls" aria-label="Seasonal theme controls">
+            <span>Seasonal theme:</span>
+            <button type="button" data-season-btn="default">Default</button>
+            <button type="button" data-season-btn="blackfriday">Black Friday</button>
+            <button type="button" data-season-btn="christmas">Christmas</button>
+        </div>
+
+        <!-- START: A/B test status banner (Origin: Ale66's GitHub repository 84-ab-testing, modified by Google Gemini) -->
+        <div class="salutation" id="abTestStatus" aria-label="A/B test variant status"></div>
+        <!-- END: A/B test status banner -->
+    </details>
 
     <hr>
 
