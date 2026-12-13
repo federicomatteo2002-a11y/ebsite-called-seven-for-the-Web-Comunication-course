@@ -1,11 +1,19 @@
 /* CSS OF THE MAIN PAGE */
 
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 /* START: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
 .div1 {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: transparent;
+  background-color: #ffffff;
   max-width: 100%;
 }
 /* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
@@ -17,8 +25,8 @@
   left: 0;
   width: 100%;
   max-width: 100%;
-  background-color: transparent;
-  color: white;
+  background-color: #ffffff;
+  color: #111111;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -303,14 +311,6 @@ a:hover {
   text-decoration: underline;
 }
 
-html,
-body {
-  min-height: 100%;
-  margin: 0;
-  max-width: 100%;
-  overflow-x: clip;
-}
-
 h1 {
   font-size: 36px;
   text-align: center;
@@ -555,7 +555,8 @@ h1 {
   position: relative;
   width: 100%;
   max-width: 100%;
-  height: 450px;
+  min-height: 450px;
+  height: auto;
   overflow: hidden;
   background-color: #141414;
   box-sizing: border-box;
@@ -564,7 +565,7 @@ h1 {
 .hero-split {
   display: flex;
   width: 100%;
-  height: 100%;
+  height: 450px;
 }
 
 .hero-split img {
@@ -575,6 +576,8 @@ h1 {
 }
 
 .hero-image > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -592,14 +595,22 @@ h1 {
 
 .hero-text {
   text-align: center;
+  position: relative;
+  padding: 48px 16px;
+  color: white;
+  z-index: 2;
+  max-width: calc(100% - 32px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.hero-image > img + .hero-text,
+.hero-split + .hero-text {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: white;
-  z-index: 2;
-  max-width: calc(100% - 32px);
-  box-sizing: border-box;
+  padding: 0;
 }
 
 .hero-cta {
@@ -870,11 +881,12 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 
 @media screen and (max-width: 600px) {
   .hero-image {
-    height: 360px;
+    min-height: 360px;
   }
 
   .hero-split {
     flex-direction: column;
+    height: 360px;
   }
 
   .hero-split img {
