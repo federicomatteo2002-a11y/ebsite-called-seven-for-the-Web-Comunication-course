@@ -492,7 +492,7 @@ h1 {
   text-decoration: underline;
 }
 
-/* START: Main announcement bar styles — origin: custom ticker and seasonal variables created with Google Gemini */
+/* START: Main announcement bar styles — origin: custom ticker created with Google Gemini */
 .announcement-bar {
   position: relative;
   display: flex;
@@ -500,8 +500,8 @@ h1 {
   justify-content: center;
   min-height: 36px;
   padding: 6px 24px;
-  background-color: var(--season-bar-bg, #141414);
-  color: var(--season-bar-text, #ffffff);
+  background-color: #141414;
+  color: #ffffff;
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   box-sizing: border-box;
@@ -928,7 +928,7 @@ details > summary:hover {
   color: #111111;
 }
 
-/* Seasonal controls & salutation bar — origin: adapted from Ale66 lessons and refined with Google Gemini */
+/* Salutation bar — origin: adapted from Ale66 lessons and refined with Google Gemini */
 .salutation {
   padding: 12px 24px;
   font-size: 13px;
@@ -936,25 +936,6 @@ details > summary:hover {
   max-width: 100%;
   box-sizing: border-box;
   transition: background-color 300ms ease, color 300ms ease;
-}
-
-#seasonControls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-[data-season-btn] {
-  border: 1px solid #141414;
-  padding: 6px 12px;
-  font-size: 12px;
-  cursor: pointer;
-  transition: background-color 250ms ease, color 250ms ease, opacity 200ms ease;
-}
-
-[data-season-btn]:hover {
-  opacity: 0.85;
 }
 
 /* START: Subtle A/B group A refinement using descendant combinator and ::after pseudo-element */
