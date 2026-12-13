@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Meta charset tag from W3C -->
+    <meta charset="utf-8">
+    <!-- Responsive meta viewport tag from W3C, adapted with Google Gemini -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Page title for Boutiques & Stores, adapted with Google Gemini -->
+    <title>Boutiques &amp; Stores | Giuseppe Rambaldi</title>
+    <!-- Local stylesheet link tag from W3C, adapted with Google Gemini -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome stylesheet link suggested with Google Gemini -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <!-- Favicon link tag from W3C, adapted with Google Gemini -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
+</head>
+
+<body id="top">
+    <!-- The doctype tag, the head tag and the body tag come from W3C -->
+
+    <!-- class site top created by Gemini -->
+    <header class="site-top">
+        <!-- Top light bar with brand name -->
+        <div class="brand-bar">
+            <a href="index.html" class="brand-logo">GIUSEPPE RAMBALDI</a>
+            <div class="brand-utils">
+                <a href="stores.html" aria-label="Stores">Stores</a>
+                <a href="account.html" aria-label="Account">Account</a>
+            </div>
+        </div>
+
+        <!-- Top black announcement bar -->
+        <!-- Moving announcement bar ticker created with Google Gemini -->
+        <div class="announcement-bar" role="region" aria-label="Announcements">
+            <div class="announcement-controls">
+                <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+                <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+                <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+            </div>
+
+            <div class="announcement-viewport">
+                <div class="announcement-marquee">
+                    <p class="announcement-text" id="announcementText">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                    <p class="announcement-text" aria-hidden="true">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End of the site top -->
+
+    <!-- Sticky wrapper div created with Google Gemini to keep the navigation bar pinned on scroll -->
+    <div class="div1">
+        <!-- Navigation bar adapted from W3C with Google Gemini -->
+        <nav class="navigationbar" aria-label="Main navigation">
+            <div class="navigation-left">
+                <span aria-hidden="true">&#9776;</span>
+                <a href="collections.html" aria-label="Open menu">Menu</a>
+            </div>
+
+            <div class="navigation-center">
+                <span aria-hidden="true">&#8981;</span>
+                <a href="#searchOverlay" id="openSearchLink" aria-label="Open search">Search</a>
+            </div>
+
+            <div class="navigation-right">
+                <a href="contacts.html" aria-label="Contacts">Contacts</a>
+                <i class="fa fa-shopping-bag" aria-label="Shopping bag" role="img"></i>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Search overlay adapted from Stack Overflow with Google Gemini -->
+    <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-panel-inner">
+            <div class="search-top">
+                <h2>What are you looking for?</h2>
+                <button type="button" id="closeSearch">Close</button>
+            </div>
+
+            <form id="searchForm" onsubmit="return false;">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search boutiques in Milan, Rome, or Paris"
+                >
+            </form>
+
+            <div class="brand-tabs" id="brandTabs">
+                <button type="button" class="active" data-brand="ALL">ALL</button>
+                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" data-brand="ATELIER">ATELIER</button>
+                <button type="button" data-brand="STUDIO">STUDIO</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+
+            <!-- Dedicated Stores gallery inside search overlay created with Google Gemini -->
+            <section class="search-gallery" aria-label="Boutiques search gallery">
+                <div class="search-gallery__header">
+                    <h3 class="search-gallery__title">Boutiques Gallery</h3>
+                    <p class="search-gallery__status">Milan · Rome · Paris</p>
+                </div>
+                <div class="search-gallery__grid">
+                    <a href="stores.html" class="search-gallery__card">
+                        <div class="search-gallery__media">
+                            <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+                                alt="Milan boutique leather display" class="search-gallery__img-main" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+                                alt="Boutique interior detail" class="search-gallery__img-hover" loading="lazy">
+                        </div>
+                        <div class="search-gallery__meta">
+                            <span class="search-gallery__brand">GIUSEPPE RAMBALDI</span>
+                            <span class="search-gallery__name">Milan — Via Montenapoleone 18 (10:00–19:30)</span>
+                        </div>
+                    </a>
+                    <a href="stores.html" class="search-gallery__card">
+                        <div class="search-gallery__media">
+                            <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
+                                alt="Rome and Paris salon selection" class="search-gallery__img-main" loading="lazy">
+                            <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
+                                alt="Footwear salon selection" class="search-gallery__img-hover" loading="lazy">
+                        </div>
+                        <div class="search-gallery__meta">
+                            <span class="search-gallery__brand">ATELIER</span>
+                            <span class="search-gallery__name">Rome &amp; Paris Salons</span>
+                        </div>
+                    </a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Hero section adapted from W3C with Google Gemini -->
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fm=jpg&q=60&w=3000&auto=format&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Giuseppe Rambaldi boutique atmosphere">
+        <div class="hero-text">
+            <h1>Boutiques &amp; Stores</h1>
+            <p>Milan · Via Montenapoleone 18 — Rome · Via dei Condotti 42 — Paris · Rue Saint-Honoré 214</p>
+            <a href="contacts.html" class="hero-cta">Book an Appointment</a>
+        </div>
+    </div>
+
+    <!-- Horizontal divider tag from W3C, adapted with Google Gemini -->
+    <hr>
+
+    <!-- Store highlights created with Google Gemini -->
+    <section class="recommended-bar" aria-labelledby="stores-list-heading">
+        <div class="recommended-header">
+            <h2 id="stores-list-heading" class="recommended-title">Flagship Locations &amp; Hours</h2>
+            <a href="contacts.html" class="recommended-more">Contact Client Care</a>
+        </div>
+
+        <div class="recommended-track">
+            <article class="recommended-card">
+                <a href="contacts.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Milan flagship boutique" width="400" height="480" loading="lazy">
+                    </div>
+                    <span class="recommended-label">Milan · Mon–Sat 10:00–19:30</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="contacts.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Rome flagship boutique" width="400" height="480" loading="lazy">
+                    </div>
+                    <span class="recommended-label">Rome · Mon–Sat 10:30–19:30</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="contacts.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Paris flagship boutique" width="400" height="480" loading="lazy">
+                    </div>
+                    <span class="recommended-label">Paris · Mon–Sat 11:00–19:30</span>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <!-- Horizontal divider tag from W3C, adapted with Google Gemini -->
+    <hr>
+
+    <!-- Footer columns created with Google Gemini -->
+    <section class="footer-columns" aria-label="Site sections">
+        <div class="footer-col">
+            <h2>Collections</h2>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="bags.html">Bags</a>
+            <a href="collections.html">All Collections</a>
+        </div>
+        <div class="footer-col">
+            <h2>Experience</h2>
+            <a href="home-objects.html">Home &amp; Objects</a>
+            <a href="stores.html">Boutiques &amp; Stores</a>
+            <a href="account.html">Account</a>
+        </div>
+        <div class="footer-col">
+            <h2>Client Care</h2>
+            <a href="contacts.html">Contacts</a>
+            <a href="returns.html">Returns &amp; Delivery</a>
+        </div>
+        <div class="footer-col">
+            <h2>Giuseppe Rambaldi</h2>
+            <a href="presentation.html">Presentation</a>
+            <a href="index.html">Homepage</a>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- Social and payment bar adapted from W3C with Google Gemini -->
+    <div class="top-bar">
+        <div class="social-icons">
+            <p>Follow us on:</p>
+            <i class="fa fa-facebook-f" aria-label="Facebook" role="img"></i>
+            <i class="fa fa-instagram" aria-label="Instagram" role="img"></i>
+            <i class="fa fa-youtube-play" aria-label="YouTube" role="img"></i>
+        </div>
+
+        <div class="payment-icons">
+            <i class="fa fa-cc-paypal" aria-label="PayPal" role="img"></i>
+            <i class="fa fa-cc-mastercard" aria-label="Mastercard" role="img"></i>
+            <i class="fa fa-cc-visa" aria-label="Visa" role="img"></i>
+        </div>
+    </div>
+
+    <!-- Footer element adapted from W3C with Google Gemini -->
+    <footer class="footer">
+        Copyright &copy; 2026 Giuseppe Rambaldi - All rights reserved
+    </footer>
+
+    <!-- Return banner created with Google Gemini -->
+    <div class="return-banner">
+        <a href="#top">Get back to the top</a>
+    </div>
+
+    <!-- External script reference from W3C, adapted with Google Gemini -->
+    <script src="script.js" defer></script>
+</body>
+
+</html>
