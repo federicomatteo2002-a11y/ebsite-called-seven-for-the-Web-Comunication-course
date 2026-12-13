@@ -369,16 +369,31 @@ h1 {
   box-sizing: border-box;
 }
 
+/* Colored square close button for the promo modal — origin: custom modal close button styled with Google Gemini */
 .promo-close {
   position: absolute;
-  top: 10px;
+  top: 12px;
   right: 14px;
-  background: transparent;
-  border: none;
-  font-size: 24px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fdf2f2;
+  border: 1.5px solid #b91c1c;
+  border-radius: 0;
+  font-size: 20px;
   line-height: 1;
-  color: #333333;
+  color: #b91c1c;
   cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.promo-close:hover {
+  background-color: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
 }
 
 .promo-media {
@@ -418,6 +433,12 @@ h1 {
   .promo-card {
     flex-direction: column;
     gap: 16px;
+    padding-top: 52px;
+  }
+
+  .promo-close {
+    top: 12px;
+    right: 12px;
   }
 
   .promo-media {
