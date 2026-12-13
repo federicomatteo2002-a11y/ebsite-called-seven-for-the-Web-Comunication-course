@@ -780,22 +780,30 @@ h1 {
 }
 /* END: 4-column footer section */
 
-/* Bottom footer and return link — origin: adapted from W3C with Google Gemini */
+/* Bottom footer (black) and return banner (white) — origin: adapted from W3C with Google Gemini */
 .footer {
-  padding: 10px 20px;
+  background-color: #141414;
+  color: #ffffff;
+  padding: 12px 24px;
   max-width: 100%;
   box-sizing: border-box;
   overflow-wrap: anywhere;
 }
 
 .return-banner {
-  color: black;
+  background-color: #ffffff;
+  color: #111111;
+  border-top: 1px solid #e0e0e0;
   align-items: center;
-  padding: 10px 20px;
+  padding: 12px 24px;
   display: flex;
   justify-content: center;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.return-banner a {
+  color: #111111;
 }
 
 /* Seasonal controls & salutation bar — origin: custom seasonal theme styles created with Google Gemini */
