@@ -1,6 +1,4 @@
-<<<<<<< HEAD
-=======
-<!--External sources for the code: W3C and web design playground 11.2 -->
+/* External sources for the code: W3C and web design playground 11.2 */
 .fa {
     font-size: 30px;
 }
@@ -29,17 +27,17 @@
     color: #25D366;
 }
 
-nav {
-  display: block;}
+h1 {
+    background-color: green;
+}
 
-h1 {
-  background-color: green;}
+div {
+    background-color: lightblue;
+}
 
-div {
-  background-color: lightblue;}
-
-p {
-  background-color: yellow;}
+p {
+    background-color: yellow;
+}
 
 * {
     margin: 0;
@@ -47,36 +45,37 @@ p {
     box-sizing: border-box;
     font-size: 100%;
 }
-body {
-    max-width: 50em;
-    font-family: Georgia, serif;
-    font-size: 1em;
-    line-height: 1.4;
-}
+
 header {
-    padding:  .5em 0 .1em 1em;
+    padding: .5em 0 .1em 1em;
 }
+
 header h1 {
     display: inline-block;
     padding-left: .5em;
     font-size: 2.5em;
 }
+
 nav {
+    display: block;
     padding: .5em;
     color: #222;
     text-transform: uppercase;
 }
+
 nav ul {
     list-style-type: none;
     padding-left: .5em;
 }
+
 nav li {
     display: inline-block;
     padding-right: 1.5em;
 }
 
-<!--External sources for this portion of code below: https://dev.to/mohsenkamrani/set-the-theme-of-a-website-based-on-the-time-of-the-day-no-external-library-5ank -->
-:root, html[data-theme='light'] {
+/* External sources for this portion of code below: https://dev.to/mohsenkamrani/set-the-theme-of-a-website-based-on-the-time-of-the-day-no-external-library-5ank */
+:root,
+html[data-theme='light'] {
     --background-color: white;
     --text-color: black;
 }
@@ -87,7 +86,10 @@ html[data-theme='dark'] {
 }
 
 body {
+    max-width: 50em;
+    font-family: Georgia, serif;
+    font-size: 1em;
+    line-height: 1.4;
     background: var(--background-color);
     color: var(--text-color);
 }
->>>>>>> ceead9eaa4063e33aa9a1539b2b35fb262a21728
