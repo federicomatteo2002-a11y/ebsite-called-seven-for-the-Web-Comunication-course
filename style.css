@@ -769,6 +769,50 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 }
 /* END: Subtle A/B group A refinement */
 
+@media screen and (max-width: 650px) {
+  .carousel {
+    padding: 0;
+  }
+
+  .carousel-controls {
+    padding: 0 12px;
+  }
+
+  .carousel-track {
+    padding: 0;
+    gap: 0;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+  }
+
+  .recommended-bar {
+    padding: 20px 12px;
+  }
+
+  .recommended-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .gallery__item {
+    width: 100%;
+    flex-basis: 100%;
+    max-width: 100%;
+    min-height: 260px;
+    line-height: normal;
+  }
+
+  .footer-columns,
+  .top-bar,
+  .salutation {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
 @media screen and (max-width: 600px) {
   .hero-image {
     height: 360px;
