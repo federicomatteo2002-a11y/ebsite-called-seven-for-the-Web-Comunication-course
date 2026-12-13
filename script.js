@@ -1,10 +1,9 @@
-/* JAVASCRIPT OF THE MAIN PAGE */
+/* JAVASCRIPT OF THE MAIN PAGE AND SUBPAGES */
 
 // START: Cookies for username and background color preference (80-cookies)
 // From lesson 80 of Ale66's repository, adapted by Gemini
 const BG_COOKIE_NAME = "rambaldi_bg_color";
 const USER_COOKIE_NAME = "rambaldi_username";
-const SEASON_COOKIE_NAME = "rambaldi_season_theme";
 
 function getCookiePath() {
   const pathname = window.location.pathname || "/";
@@ -53,7 +52,7 @@ function applySavedBackgroundColor(colorValue) {
 
 window.setBackgroundPreference = function (colorValue) {
   if (!isValidCssColor(colorValue)) {
-    console.warn("Colore non valido per il cookie di sfondo:", colorValue);
+    console.warn("Invalid color for background cookie:", colorValue);
     return;
   }
   applySavedBackgroundColor(colorValue);
@@ -86,78 +85,6 @@ function renderSalutation() {
 }
 // END: Cookies for username and background color preference
 
-// START: Seasonal color theme (automatic by month + manual switcher)
-// Adapted from the seasonal theme lesson (Ale66) and refined with Google Gemini
-const SEASON_THEMES = {
-  default: {
-    name: "default",
-    barBg: "#0d6efd",
-    barText: "#ffffff",
-    surfaceTint: "#f8fafc"
-  },
-  winter: {
-    name: "winter",
-    barBg: "#141414",
-    barText: "#ffffff",
-    surfaceTint: "#f4f4f4"
-  },
-  spring: {
-    name: "spring",
-    barBg: "#1f3329",
-    barText: "#f5f7f5",
-    surfaceTint: "#f2f5f2"
-  },
-  summer: {
-    name: "summer",
-    barBg: "#162636",
-    barText: "#ffffff",
-    surfaceTint: "#f3f6f9"
-  },
-  autumn: {
-    name: "autumn",
-    barBg: "#332219",
-    barText: "#faf6f3",
-    surfaceTint: "#f7f3ef"
-  },
-  blackfriday: {
-    name: "blackfriday",
-    barBg: "#111111",
-    barText: "#f3f3f5",
-    surfaceTint: "#f2f2f4"
-  },
-  christmas: {
-    name: "christmas",
-    barBg: "#8a0000",
-    barText: "#ffdca6",
-    surfaceTint: "#fff7f7"
-  }
-};
-
-function getAutomaticSeasonName() {
-  const month = new Date().getMonth() + 1;
-  if (month >= 3 && month <= 5) return "spring";
-  if (month >= 6 && month <= 8) return "summer";
-  if (month >= 9 && month <= 11) return "autumn";
-  return "winter";
-}
-
-function applySeasonTheme(seasonKey) {
-  const root = document.documentElement;
-  const theme = SEASON_THEMES[seasonKey] || SEASON_THEMES[getAutomaticSeasonName()] || SEASON_THEMES.default;
-
-  root.dataset.season = theme.name;
-  root.style.setProperty("--season-bar-bg", theme.barBg);
-  root.style.setProperty("--season-bar-text", theme.barText);
-  root.style.setProperty("--season-surface", theme.surfaceTint);
-}
-
-window.changeSeason = function (seasonKey) {
-  if (!SEASON_THEMES[seasonKey]) return;
-  applySeasonTheme(seasonKey);
-  setCookie(SEASON_COOKIE_NAME, seasonKey, 30);
-};
-// END: Seasonal color theme
-
 // START: Simple A/B testing variant with cookie persistence
 // Origin: Ale66's GitHub repository (84-ab-testing), modified by Google Gemini
 const AB_GROUP_COOKIE_NAME = "rambaldi_ab_group";
@@ -186,7 +113,7 @@ function applyAbVariant(group) {
   document.documentElement.dataset.abGroup = group;
 
   const ctaLink = document.querySelector(".hero-text .hero-cta");
-  if (ctaLink) {
+  if (ctaLink && (ctaLink.textContent.trim() === "Discover" || ctaLink.textContent.trim() === "Discover the collection")) {
     ctaLink.textContent = group === "A" ? "Discover the collection" : "Discover";
   }
 
@@ -196,6 +123,47 @@ function applyAbVariant(group) {
   }
 }
 // END: Simple A/B testing variant with cookie persistence
+
+// START: Search catalog data for live filtering across all pages
+// Created with Google Gemini so typing or clicking brand tabs populates results consistently
+const SEARCH_CATALOG = [
+  {
+    name: "Evening Footwear Edit",
+    brand: "GIUSEPPE RAMBALDI",
+    category: "women footwear shoes heels black",
+    href: "women.html",
+    image: "https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
+  },
+  {
+    name: "Tailored Leather Loafers",
+    brand: "GIUSEPPE RAMBALDI",
+    category: "men footwear shoes loafers leather black",
+    href: "men.html",
+    image: "https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
+  },
+  {
+    name: "Minimalist Structured Bag",
+    brand: "ATELIER",
+    category: "women bags handbag leather black",
+    href: "bags.html",
+    image: "https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+  },
+  {
+    name: "Matte Black Leather Tote",
+    brand: "ATELIER",
+    category: "men bags tote leather black",
+    href: "bags.html",
+    image: "https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
+  },
+  {
+    name: "Our Table Selection",
+    brand: "STUDIO",
+    category: "home objects table dining living",
+    href: "home-objects.html",
+    image: "https://ilziyokwyxmiwigugrcl.supabase.co/storage/v1/object/public/admin-uploads/stories/1791446282079-71pqx1s.png"
+  }
+];
+// END: Search catalog data
 
 document.addEventListener("DOMContentLoaded", function () {
   /* Navigation bar scroll state */
@@ -210,19 +178,95 @@ document.addEventListener("DOMContentLoaded", function () {
     }, { passive: true });
   }
 
-  /* Search overlay open and close */
+  /* Search overlay open, close, live input filtering, and brand tabs */
+  // Adapted from Stack Overflow search overlay concept with Google Gemini
   const searchOverlay = document.getElementById("searchOverlay");
   const searchInput = document.getElementById("searchInput");
   const closeSearch = document.getElementById("closeSearch");
+  const brandTabs = document.getElementById("brandTabs");
+  const productsGrid = document.getElementById("productsGrid");
   const searchTriggers = document.querySelectorAll('a[href="#searchOverlay"], #openSearchLink');
+  const pageGalleryCards = document.querySelectorAll(".search-gallery__card");
+  const legacyGalleryItems = document.querySelectorAll(".gallery__item");
+
+  let selectedBrand = "ALL";
+  let lastTriggerEl = null;
+
+  function renderProductsGrid(query, brand) {
+    if (!productsGrid) return;
+
+    const cleanQuery = query.trim().toLowerCase();
+    const shouldShowCatalog = cleanQuery.length > 0 || brand !== "ALL";
+
+    if (!shouldShowCatalog) {
+      productsGrid.innerHTML = "";
+      return;
+    }
+
+    const matches = SEARCH_CATALOG.filter(function (item) {
+      const matchesBrand = brand === "ALL" || item.brand.toUpperCase() === brand;
+      const haystack = `${item.name} ${item.brand} ${item.category}`.toLowerCase();
+      const matchesText = !cleanQuery || haystack.includes(cleanQuery);
+      return matchesBrand && matchesText;
+    });
+
+    if (matches.length === 0) {
+      productsGrid.innerHTML = "<p>No matching items found. Try another keyword or brand.</p>";
+      return;
+    }
+
+    productsGrid.innerHTML = matches.map(function (item) {
+      return `
+        <a href="${item.href}" class="search-gallery__card">
+          <div class="search-gallery__media">
+            <img src="${item.image}" alt="${item.name}" class="search-gallery__img-main" loading="lazy">
+          </div>
+          <div class="search-gallery__meta">
+            <span class="search-gallery__brand">${item.brand}</span>
+            <span class="search-gallery__name">${item.name}</span>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  function filterSearchOverlay() {
+    const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+
+    // Filter dedicated page gallery cards (.search-gallery__card)
+    pageGalleryCards.forEach(function (card) {
+      const brandEl = card.querySelector(".search-gallery__brand");
+      const nameEl = card.querySelector(".search-gallery__name");
+      const cardBrand = brandEl ? brandEl.textContent.trim().toUpperCase() : "";
+      const cardText = `${cardBrand} ${nameEl ? nameEl.textContent : ""}`.toLowerCase();
+
+      const matchesBrand = selectedBrand === "ALL" || cardBrand === selectedBrand;
+      const matchesQuery = !query || cardText.includes(query);
+
+      card.hidden = !(matchesBrand && matchesQuery);
+    });
+
+    // Filter homepage static gallery items (.gallery__item) if present
+    legacyGalleryItems.forEach(function (item) {
+      const img = item.querySelector("img");
+      const altText = img ? img.alt.toLowerCase() : "";
+      const matchesQuery = !query || altText.includes(query);
+      item.style.display = matchesQuery ? "" : "none";
+    });
+
+    // Render live matching catalog cards when user types or picks a brand tab
+    renderProductsGrid(query, selectedBrand);
+  }
 
   if (searchOverlay) {
     function openSearchOverlay(event) {
       if (event) {
         event.preventDefault();
+        lastTriggerEl = event.currentTarget;
       }
       searchOverlay.hidden = false;
       searchOverlay.classList.add("is-open", "active", "open");
+      filterSearchOverlay();
       if (searchInput) {
         searchInput.focus();
       }
@@ -231,6 +275,9 @@ document.addEventListener("DOMContentLoaded", function () {
     function closeSearchOverlay() {
       searchOverlay.hidden = true;
       searchOverlay.classList.remove("is-open", "active", "open");
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
     }
 
     searchTriggers.forEach(function (link) {
@@ -239,6 +286,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (closeSearch) {
       closeSearch.addEventListener("click", closeSearchOverlay);
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", filterSearchOverlay);
+    }
+
+    if (brandTabs) {
+      brandTabs.querySelectorAll("button[data-brand]").forEach(function (tabBtn) {
+        tabBtn.addEventListener("click", function () {
+          brandTabs.querySelectorAll("button").forEach(function (btn) {
+            btn.classList.remove("active");
+          });
+          tabBtn.classList.add("active");
+          selectedBrand = (tabBtn.getAttribute("data-brand") || "ALL").toUpperCase();
+          filterSearchOverlay();
+        });
+      });
     }
 
     document.addEventListener("keydown", function (event) {
@@ -383,19 +447,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
   /* Saved cookie preferences & salutation */
   console.log("Now, the available cookies are:", document.cookie);
+  const savedBgColor = getCookie(BG_COOKIE_NAME);
+  if (savedBgColor) {
+    applySavedBackgroundColor(savedBgColor);
+  }
   renderSalutation();
-
-  /* Seasonal theme initialization */
-  const savedSeason = getCookie(SEASON_COOKIE_NAME);
-  applySeasonTheme(savedSeason || getAutomaticSeasonName());
-
-  const buttons = document.querySelectorAll("[data-season-btn]");
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const targetSeason = btn.getAttribute("data-season-btn");
-      window.changeSeason(targetSeason);
-    });
-  });
 
   /* A/B test variant initialization */
   const activeGroup = assignAbGroup();
