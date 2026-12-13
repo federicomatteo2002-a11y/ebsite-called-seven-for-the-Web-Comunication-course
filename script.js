@@ -1,200 +1,5 @@
 /* JAVASCRIPT OF THE MAIN PAGE */
 
-/* Code given by Gemini to make the navigation bar change color when scrolling down the page. */
-const navbar = document.querySelector(".navigationbar");
-
-window.addEventListener("scroll", () => {
-  if (!navbar) return;
-  if (window.scrollY > 50) {
-    navbar.classList.add("scrolled");
-  } else {
-    navbar.classList.remove("scrolled");
-  }
-}, { passive: true });
-
-/* Search overlay open and close */
-document.addEventListener("DOMContentLoaded", function () {
-  const searchOverlay = document.getElementById("searchOverlay");
-  const searchInput = document.getElementById("searchInput");
-  const closeSearch = document.getElementById("closeSearch");
-  const searchTriggers = document.querySelectorAll('a[href="#searchOverlay"], #openSearchLink');
-
-  if (!searchOverlay) return;
-
-  function openSearchOverlay(event) {
-    if (event) {
-      event.preventDefault();
-    }
-    searchOverlay.hidden = false;
-    searchOverlay.classList.add("is-open", "active", "open");
-    if (searchInput) {
-      searchInput.focus();
-    }
-  }
-
-  function closeSearchOverlay() {
-    searchOverlay.hidden = true;
-    searchOverlay.classList.remove("is-open", "active", "open");
-  }
-
-  searchTriggers.forEach(function (link) {
-    link.addEventListener("click", openSearchOverlay);
-  });
-
-  if (closeSearch) {
-    closeSearch.addEventListener("click", closeSearchOverlay);
-  }
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !searchOverlay.hidden) {
-      closeSearchOverlay();
-    }
-  });
-});
-
-/* Javascript for the promo modal */
-/* Created with Google Gemini for the promotional modal window */
-document.addEventListener("DOMContentLoaded", function () {
-  const promoModal = document.getElementById("promoModal");
-  const closePromoModal = document.getElementById("closePromoModal");
-
-  if (!promoModal) return;
-
-  function openModal() {
-    promoModal.classList.add("is-open");
-  }
-
-  function closeModal() {
-    promoModal.classList.remove("is-open");
-  }
-
-  openModal();
-
-  if (closePromoModal) {
-    closePromoModal.addEventListener("click", closeModal);
-  }
-
-  promoModal.addEventListener("click", function (event) {
-    if (event.target === promoModal) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && promoModal.classList.contains("is-open")) {
-      closeModal();
-    }
-  });
-});
-
-// Carousel horizontal navigation script
-// Created with Google Gemini for horizontal track scrolling
-(function () {
-  const track = document.getElementById("carouselTrack");
-  const carouselPrevBtn = document.getElementById("carouselPrev");
-  const carouselNextBtn = document.getElementById("carouselNext");
-
-  if (!track || !carouselPrevBtn || !carouselNextBtn) {
-    return;
-  }
-
-  function getScrollStep() {
-    const firstSlide = track.querySelector(".slide");
-    const gap = 16;
-    if (!firstSlide) {
-      return 300;
-    }
-    return firstSlide.getBoundingClientRect().width + gap;
-  }
-
-  carouselPrevBtn.addEventListener("click", function () {
-    track.scrollBy({
-      left: -getScrollStep(),
-      behavior: "smooth"
-    });
-  });
-
-  carouselNextBtn.addEventListener("click", function () {
-    track.scrollBy({
-      left: getScrollStep(),
-      behavior: "smooth"
-    });
-  });
-})();
-
-/* Announcement bar switcher with auto-rotate created with Google Gemini */
-document.addEventListener("DOMContentLoaded", function () {
-  const announcements = [
-    "Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027",
-    "Complimentary delivery and exclusive seasonal selection on Giuseppe Rambaldi"
-  ];
-
-  const barEl = document.querySelector(".announcement-bar");
-  const counterEl = document.getElementById("announcementCounter");
-  const prevAnnouncementBtn = document.getElementById("prevAnnouncement");
-  const nextAnnouncementBtn = document.getElementById("nextAnnouncement");
-  const textEls = document.querySelectorAll(".announcement-marquee .announcement-text");
-
-  if (!textEls.length || announcements.length === 0) return;
-
-  let currentIndex = 0;
-  let autoTimer = null;
-
-  function renderAnnouncement() {
-    const message = announcements[currentIndex];
-    textEls.forEach(function (el) {
-      el.textContent = message;
-    });
-    if (counterEl) {
-      counterEl.textContent = `${currentIndex + 1} / ${announcements.length}`;
-    }
-  }
-
-  function showNextAnnouncement() {
-    currentIndex = (currentIndex + 1) % announcements.length;
-    renderAnnouncement();
-  }
-
-  function showPrevAnnouncement() {
-    currentIndex = (currentIndex - 1 + announcements.length) % announcements.length;
-    renderAnnouncement();
-  }
-
-  function startAutoRotate() {
-    stopAutoRotate();
-    autoTimer = window.setInterval(showNextAnnouncement, 6000);
-  }
-
-  function stopAutoRotate() {
-    if (autoTimer !== null) {
-      window.clearInterval(autoTimer);
-      autoTimer = null;
-    }
-  }
-
-  if (prevAnnouncementBtn) {
-    prevAnnouncementBtn.addEventListener("click", function () {
-      showPrevAnnouncement();
-      startAutoRotate();
-    });
-  }
-
-  if (nextAnnouncementBtn) {
-    nextAnnouncementBtn.addEventListener("click", function () {
-      showNextAnnouncement();
-      startAutoRotate();
-    });
-  }
-
-  if (barEl) {
-    barEl.addEventListener("mouseenter", stopAutoRotate);
-    barEl.addEventListener("mouseleave", startAutoRotate);
-  }
-
-  renderAnnouncement();
-  startAutoRotate();
-});
-
 // START: Cookies for username and background color preference (80-cookies)
 // From lesson 80 of Ale66's repository, adapted by Gemini
 const BG_COOKIE_NAME = "rambaldi_bg_color";
@@ -279,17 +84,6 @@ function renderSalutation() {
     salutation.textContent = "First visit — default background applied.";
   }
 }
-
-document.addEventListener("DOMContentLoaded", function () {
-  console.log("Now, the available cookies are:", document.cookie);
-
-  const savedColor = getCookie(BG_COOKIE_NAME);
-  if (savedColor) {
-    applySavedBackgroundColor(savedColor);
-  }
-
-  renderSalutation();
-});
 // END: Cookies for username and background color preference
 
 // START: Seasonal color theme (automatic by month + manual switcher)
@@ -362,19 +156,6 @@ window.changeSeason = function (seasonKey) {
   applySeasonTheme(seasonKey);
   setCookie(SEASON_COOKIE_NAME, seasonKey, 30);
 };
-
-document.addEventListener("DOMContentLoaded", function () {
-  const savedSeason = getCookie(SEASON_COOKIE_NAME);
-  applySeasonTheme(savedSeason || getAutomaticSeasonName());
-
-  const buttons = document.querySelectorAll("[data-season-btn]");
-  buttons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const targetSeason = btn.getAttribute("data-season-btn");
-      window.changeSeason(targetSeason);
-    });
-  });
-});
 // END: Seasonal color theme
 
 // START: Simple A/B testing variant with cookie persistence
@@ -382,19 +163,8 @@ document.addEventListener("DOMContentLoaded", function () {
 const AB_GROUP_COOKIE_NAME = "rambaldi_ab_group";
 
 function randAssign() {
-  // Import pre-made functions in the Math library
-  // guess a random number between 0
-  // (inclusive), and 1 (exclusive)
-
   const myrand = Math.random();
-
-  // half of the times (more or less) the
-  // guessed number will be below 0.5:
-  if (myrand >= 0.5) {
-    return "A";
-  } else {
-    return "B";
-  }
+  return myrand >= 0.5 ? "A" : "B";
 }
 
 function assignAbGroup() {
@@ -425,9 +195,209 @@ function applyAbVariant(group) {
     statusEl.textContent = `A/B test group: ${group} — active CTA: "${ctaLink ? ctaLink.textContent : "Discover"}"`;
   }
 }
+// END: Simple A/B testing variant with cookie persistence
 
 document.addEventListener("DOMContentLoaded", function () {
+  /* Navigation bar scroll state */
+  const navbar = document.querySelector(".navigationbar");
+  if (navbar) {
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    }, { passive: true });
+  }
+
+  /* Search overlay open and close */
+  const searchOverlay = document.getElementById("searchOverlay");
+  const searchInput = document.getElementById("searchInput");
+  const closeSearch = document.getElementById("closeSearch");
+  const searchTriggers = document.querySelectorAll('a[href="#searchOverlay"], #openSearchLink');
+
+  if (searchOverlay) {
+    function openSearchOverlay(event) {
+      if (event) {
+        event.preventDefault();
+      }
+      searchOverlay.hidden = false;
+      searchOverlay.classList.add("is-open", "active", "open");
+      if (searchInput) {
+        searchInput.focus();
+      }
+    }
+
+    function closeSearchOverlay() {
+      searchOverlay.hidden = true;
+      searchOverlay.classList.remove("is-open", "active", "open");
+    }
+
+    searchTriggers.forEach(function (link) {
+      link.addEventListener("click", openSearchOverlay);
+    });
+
+    if (closeSearch) {
+      closeSearch.addEventListener("click", closeSearchOverlay);
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !searchOverlay.hidden) {
+        closeSearchOverlay();
+      }
+    });
+  }
+
+  /* Promo modal */
+  const promoModal = document.getElementById("promoModal");
+  const closePromoModal = document.getElementById("closePromoModal");
+
+  if (promoModal) {
+    function openModal() {
+      promoModal.classList.add("is-open");
+    }
+
+    function closeModal() {
+      promoModal.classList.remove("is-open");
+    }
+
+    openModal();
+
+    if (closePromoModal) {
+      closePromoModal.addEventListener("click", closeModal);
+    }
+
+    promoModal.addEventListener("click", function (event) {
+      if (event.target === promoModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && promoModal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  }
+
+  /* Carousel horizontal navigation */
+  const track = document.getElementById("carouselTrack");
+  const carouselPrevBtn = document.getElementById("carouselPrev");
+  const carouselNextBtn = document.getElementById("carouselNext");
+
+  if (track && carouselPrevBtn && carouselNextBtn) {
+    function getScrollStep() {
+      const firstSlide = track.querySelector(".slide");
+      const gap = 16;
+      if (!firstSlide) {
+        return 300;
+      }
+      return firstSlide.getBoundingClientRect().width + gap;
+    }
+
+    carouselPrevBtn.addEventListener("click", function () {
+      track.scrollBy({
+        left: -getScrollStep(),
+        behavior: "smooth"
+      });
+    });
+
+    carouselNextBtn.addEventListener("click", function () {
+      track.scrollBy({
+        left: getScrollStep(),
+        behavior: "smooth"
+      });
+    });
+  }
+
+  /* Announcement bar switcher with auto-rotate */
+  const announcements = [
+    "Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027",
+    "Complimentary delivery and exclusive seasonal selection on Giuseppe Rambaldi"
+  ];
+
+  const barEl = document.querySelector(".announcement-bar");
+  const counterEl = document.getElementById("announcementCounter");
+  const prevAnnouncementBtn = document.getElementById("prevAnnouncement");
+  const nextAnnouncementBtn = document.getElementById("nextAnnouncement");
+  const textEls = document.querySelectorAll(".announcement-marquee .announcement-text");
+
+  if (textEls.length && announcements.length > 0) {
+    let currentIndex = 0;
+    let autoTimer = null;
+
+    function renderAnnouncement() {
+      const message = announcements[currentIndex];
+      textEls.forEach(function (el) {
+        el.textContent = message;
+      });
+      if (counterEl) {
+        counterEl.textContent = `${currentIndex + 1} / ${announcements.length}`;
+      }
+    }
+
+    function showNextAnnouncement() {
+      currentIndex = (currentIndex + 1) % announcements.length;
+      renderAnnouncement();
+    }
+
+    function showPrevAnnouncement() {
+      currentIndex = (currentIndex - 1 + announcements.length) % announcements.length;
+      renderAnnouncement();
+    }
+
+    function startAutoRotate() {
+      stopAutoRotate();
+      autoTimer = window.setInterval(showNextAnnouncement, 6000);
+    }
+
+    function stopAutoRotate() {
+      if (autoTimer !== null) {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+
+    if (prevAnnouncementBtn) {
+      prevAnnouncementBtn.addEventListener("click", function () {
+        showPrevAnnouncement();
+        startAutoRotate();
+      });
+    }
+
+    if (nextAnnouncementBtn) {
+      nextAnnouncementBtn.addEventListener("click", function () {
+        showNextAnnouncement();
+        startAutoRotate();
+      });
+    }
+
+    if (barEl) {
+      barEl.addEventListener("mouseenter", stopAutoRotate);
+      barEl.addEventListener("mouseleave", startAutoRotate);
+    }
+
+    renderAnnouncement();
+    startAutoRotate();
+  }
+
+  /* Saved cookie preferences & salutation */
+  console.log("Now, the available cookies are:", document.cookie);
+  renderSalutation();
+
+  /* Seasonal theme initialization */
+  const savedSeason = getCookie(SEASON_COOKIE_NAME);
+  applySeasonTheme(savedSeason || getAutomaticSeasonName());
+
+  const buttons = document.querySelectorAll("[data-season-btn]");
+  buttons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetSeason = btn.getAttribute("data-season-btn");
+      window.changeSeason(targetSeason);
+    });
+  });
+
+  /* A/B test variant initialization */
   const activeGroup = assignAbGroup();
   applyAbVariant(activeGroup);
 });
-// END: Simple A/B testing variant with cookie persistence
