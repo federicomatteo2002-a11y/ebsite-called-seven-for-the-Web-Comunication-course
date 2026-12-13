@@ -9,7 +9,7 @@
 }
 /* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
 
-/* Navigation bar styles */
+/* Navigation bar styles — origin: navigation layout adapted from W3C and styled with Google Gemini */
 .navigationbar {
   position: relative;
   top: 0;
@@ -49,7 +49,7 @@
   gap: 8px;
 }
 
-/* Search overlay styles */
+/* Search overlay styles — origin: adapted from Stack Overflow search overlay concept with Google Gemini */
 .search-overlay {
   display: none;
   position: fixed;
@@ -144,7 +144,7 @@
 }
 /* End of the search panel code */
 
-/* Carousel for bags and accessories */
+/* Carousel for bags and accessories — origin: custom horizontal carousel styled with Google Gemini */
 .carousel {
   position: relative;
   width: 100%;
@@ -269,6 +269,7 @@
 }
 /* END: Image hover swap effect */
 
+/* Base links, document and headings — origin: W3C / standard CSS refined with Google Gemini */
 a {
   color: black;
   text-decoration: none;
@@ -293,7 +294,7 @@ h1 {
   font-variant: small-caps;
 }
 
-/* Promo modal */
+/* Promo modal — origin: custom modal dialog styled with Google Gemini */
 .promo-modal {
   display: none;
   position: fixed;
@@ -379,7 +380,7 @@ h1 {
   }
 }
 
-/* Site top CSS */
+/* Site top CSS — origin: brand header bar created with Google Gemini */
 .site-top {
   width: 100%;
   font-family: Arial, Helvetica, sans-serif;
@@ -520,7 +521,7 @@ h1 {
 }
 /* END: Main announcement bar styles */
 
-/* Hero sections */
+/* Hero sections — origin: hero banner adapted from W3C and styled with Google Gemini */
 .hero-image {
   position: relative;
   width: 100%;
@@ -664,6 +665,7 @@ h1 {
 }
 /* END: Recommended products bar styles */
 
+/* Social & payment bar — origin: W3C structure adapted with Google Gemini */
 .top-bar {
   background-color: white;
   color: black;
@@ -717,6 +719,7 @@ h1 {
 }
 /* END: 4-column footer section */
 
+/* Bottom footer and return link — origin: adapted from W3C with Google Gemini */
 .footer {
   background-color: black;
   color: white;
@@ -732,6 +735,7 @@ h1 {
   justify-content: center;
 }
 
+/* Seasonal controls & salutation bar — origin: custom seasonal theme styles created with Google Gemini */
 .salutation {
   padding: 12px 24px;
   font-size: 13px;
@@ -769,6 +773,7 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 }
 /* END: Subtle A/B group A refinement */
 
+/* Responsive breakpoints — origin: media queries tailored with Google Gemini */
 @media screen and (max-width: 650px) {
   .carousel {
     padding: 0;
@@ -842,4 +847,131 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
   .brand-utils {
     gap: 12px;
   }
-    }
+}
+
+/* START: Search gallery and hover image swap enhancements added with Google Gemini */
+.search-gallery {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #d4d4d4;
+}
+
+.search-gallery__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.search-gallery__title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.search-gallery__status {
+  margin: 0;
+  font-size: 13px;
+  color: #555555;
+}
+
+.search-gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.search-gallery__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.search-gallery__card[hidden] {
+  display: none;
+}
+
+.search-gallery__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: #f3f3f3;
+}
+
+.search-gallery__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.search-gallery__img-hover {
+  opacity: 0;
+}
+
+.search-gallery__card:hover .search-gallery__img-hover,
+.search-gallery__card:focus-visible .search-gallery__img-hover {
+  opacity: 1;
+}
+
+.search-gallery__card:hover .search-gallery__img-main,
+.search-gallery__card:focus-visible .search-gallery__img-main {
+  opacity: 0;
+  transform: scale(1.03);
+}
+
+.search-gallery__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-gallery__brand {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #666666;
+}
+
+.search-gallery__name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.recommended-thumb.image-hover-wrapper {
+  aspect-ratio: 4 / 5;
+}
+
+.recommended-thumb.image-hover-wrapper .img-main,
+.recommended-thumb.image-hover-wrapper .img-hover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.recommended-thumb.image-hover-wrapper .img-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.recommended-card:hover .recommended-thumb.image-hover-wrapper .img-hover,
+.recommended-card:focus-within .recommended-thumb.image-hover-wrapper .img-hover {
+  opacity: 1;
+}
+
+.recommended-card:hover .recommended-thumb.image-hover-wrapper .img-main,
+.recommended-card:focus-within .recommended-thumb.image-hover-wrapper .img-main {
+  opacity: 0;
+  transform: scale(1.03);
+}
+/* END: Search gallery and hover image swap enhancements */
