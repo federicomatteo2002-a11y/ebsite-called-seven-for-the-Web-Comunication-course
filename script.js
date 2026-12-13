@@ -445,6 +445,36 @@ document.addEventListener("DOMContentLoaded", function () {
     startAutoRotate();
   }
 
+  /* Visitor username cookie form on homepage */
+  const visitorNameInput = document.getElementById("visitorNameInput");
+  const saveVisitorNameBtn = document.getElementById("saveVisitorNameBtn");
+  const usernameCookieForm = document.getElementById("usernameCookieForm");
+
+  if (visitorNameInput) {
+    const savedVisitor = getCookie(USER_COOKIE_NAME);
+    if (savedVisitor) {
+      visitorNameInput.value = savedVisitor;
+    }
+  }
+
+  function handleSaveVisitorName() {
+    if (!visitorNameInput || typeof window.setUsernamePreference !== "function") return;
+    const cleanName = visitorNameInput.value.trim();
+    if (cleanName) {
+      window.setUsernamePreference(cleanName);
+    }
+  }
+
+  if (saveVisitorNameBtn) {
+    saveVisitorNameBtn.addEventListener("click", handleSaveVisitorName);
+  }
+  if (usernameCookieForm) {
+    usernameCookieForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      handleSaveVisitorName();
+    });
+  }
+
   /* Saved cookie preferences & salutation */
   console.log("Now, the available cookies are:", document.cookie);
   const savedBgColor = getCookie(BG_COOKIE_NAME);
