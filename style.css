@@ -27,6 +27,7 @@
 
 .navigationbar a {
   color: inherit;
+  padding: 6px 10px;
 }
 
 .navigationbar a:hover,
@@ -39,6 +40,7 @@
 .scrolled {
   background-color: white;
   color: black;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
   transition: background-color 0.3s, color 0.3s;
 }
 
@@ -46,6 +48,7 @@
 .navigation-right {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -250,8 +253,7 @@
 
 .image-hover-wrapper img {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -262,8 +264,15 @@
   opacity: 0;
 }
 
-.slide-link:hover .image-hover-wrapper .img-hover {
+.image-hover-wrapper:hover .img-hover,
+.image-hover-wrapper:focus-within .img-hover {
   opacity: 1;
+  transform: scale(1.03);
+}
+
+.image-hover-wrapper:hover .img-main,
+.image-hover-wrapper:focus-within .img-main {
+  opacity: 0;
   transform: scale(1.03);
 }
 /* END: Image hover swap effect */
@@ -272,7 +281,7 @@
 a {
   color: black;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 a:hover {
@@ -313,6 +322,7 @@ h1 {
   display: flex;
   max-width: 780px;
   width: 100%;
+  background-color: #ffffff;
   color: #222222;
   border: 1px solid #b8b5b2;
   padding: 18px;
@@ -424,6 +434,8 @@ h1 {
   justify-content: center;
   min-height: 36px;
   padding: 6px 24px;
+  background-color: var(--season-bar-bg, #141414);
+  color: var(--season-bar-text, #ffffff);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   box-sizing: border-box;
@@ -450,6 +462,7 @@ h1 {
 .announcement-arrow {
   background: transparent;
   border: none;
+  color: inherit;
   font-size: 16px;
   line-height: 1;
   padding: 0 4px;
@@ -520,6 +533,7 @@ h1 {
   width: 100%;
   height: 450px;
   overflow: hidden;
+  background-color: #141414;
 }
 
 .hero-split {
@@ -546,6 +560,8 @@ h1 {
   content: "";
   position: absolute;
   inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
   z-index: 1;
 }
 
@@ -921,35 +937,5 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 .search-gallery__name {
   font-size: 14px;
   font-weight: 500;
-}
-
-.recommended-thumb.image-hover-wrapper {
-  aspect-ratio: 4 / 5;
-}
-
-.recommended-thumb.image-hover-wrapper .img-main,
-.recommended-thumb.image-hover-wrapper .img-hover {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.35s ease, transform 0.45s ease;
-}
-
-.recommended-thumb.image-hover-wrapper .img-hover {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-}
-
-.recommended-card:hover .recommended-thumb.image-hover-wrapper .img-hover,
-.recommended-card:focus-within .recommended-thumb.image-hover-wrapper .img-hover {
-  opacity: 1;
-}
-
-.recommended-card:hover .recommended-thumb.image-hover-wrapper .img-main,
-.recommended-card:focus-within .recommended-thumb.image-hover-wrapper .img-main {
-  opacity: 0;
-  transform: scale(1.03);
 }
 /* END: Search gallery and hover image swap enhancements */
