@@ -288,17 +288,6 @@ document.addEventListener("DOMContentLoaded", function () {
     applySavedBackgroundColor(savedColor);
   }
 
-  const picker = document.getElementById("bgColorPicker");
-  if (picker) {
-    if (savedColor && /^#[0-9a-fA-F]{6}$/.test(savedColor.trim())) {
-      picker.value = savedColor.trim();
-    }
-    picker.addEventListener("input", function (event) {
-      window.setBackgroundPreference(event.target.value);
-      renderSalutation();
-    });
-  }
-
   renderSalutation();
 });
 // END: Cookies for username and background color preference
