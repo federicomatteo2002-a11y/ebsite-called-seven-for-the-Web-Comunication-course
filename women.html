@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Women | Giuseppe Rambaldi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="icon" type="image/x-icon" href="images/favicon.jpg">
+</head>
+
+<body id="top">
+
+    <!-- The doctype tag, the head tag and the body tag come from W3C -->
+    <!-- class site top created by Gemini -->
+    <header class="site-top">
+        <!-- Top light bar with brand name -->
+        <div class="brand-bar">
+            <a href="index.html" class="brand-logo">GIUSEPPE RAMBALDI</a>
+            <div class="brand-utils">
+                <a href="stores.html">Stores</a>
+                <a href="account.html">Account</a>
+            </div>
+        </div>
+
+        <!-- Top black announcement bar -->
+        <!-- Moving announcement bar ticker created with Google Gemini -->
+        <div class="announcement-bar" role="region" aria-label="Announcements">
+            <div class="announcement-controls">
+                <span class="announcement-counter" id="announcementCounter">1 / 2</span>
+                <button type="button" class="announcement-arrow" id="prevAnnouncement" aria-label="Previous announcement">&lsaquo;</button>
+                <button type="button" class="announcement-arrow" id="nextAnnouncement" aria-label="Next announcement">&rsaquo;</button>
+            </div>
+
+            <div class="announcement-viewport">
+                <div class="announcement-marquee">
+                    <p class="announcement-text" id="announcementText">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                    <p class="announcement-text" aria-hidden="true">
+                        Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- End of the site top -->
+
+    <!-- The navigation bar originally came from W3C. I asked Google Gemini to adapt the navigation links and keep the left/right classes to push each element towards its side like in the original Armani site. -->
+    <nav class="navigationbar" aria-label="Main navigation">
+        <div class="navigation-left">
+            <span aria-hidden="true">&#9776;</span>
+            <a href="index.html">Homepage</a>
+
+            <span aria-hidden="true">&#8981;</span>
+            <a href="#searchOverlay" id="openSearchLink" aria-label="Open search">Search</a>
+        </div>
+
+        <div class="navigation-right">
+            <a href="collections.html">Collections</a>
+            <a href="bags.html">Bags</a>
+            <a href="contacts.html">Contacts</a>
+            <i class="fa fa-shopping-bag" aria-label="Shopping bag" role="img"></i>
+        </div>
+    </nav>
+
+    <!-- Code that originally was created by the user Chiller on stack overflow but that I asked Gemini to change and adapt to the page. -->
+    <div class="search-overlay" id="searchOverlay" hidden>
+        <div class="search-panel-inner">
+            <div class="search-top">
+                <h2>What are you looking for?</h2>
+                <button type="button" id="closeSearch">Close</button>
+            </div>
+
+            <form id="searchForm" onsubmit="return false;">
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search by product, size, or color"
+                >
+            </form>
+
+            <div class="brand-tabs" id="brandTabs">
+                <button type="button" class="active" data-brand="ALL">ALL</button>
+                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" data-brand="ATELIER">ATELIER</button>
+                <button type="button" data-brand="STUDIO">STUDIO</button>
+            </div>
+
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </div>
+    <!-- End of the search bar overlay section -->
+
+    <!-- Women section created with Google Gemini based on the homepage layout -->
+    <div class="hero-image">
+        <img src="https://images.vs-static.com/4Dmypj-_hspjjK_71Iiocl4gaHg=/536x0:1578x1563/1900x0/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e/R222_TBA_Shot_02_0274_FNL_150dpi_705c07af3e.webp"
+            alt="Women collection evening look and tailored silhouettes">
+        <div class="hero-text">
+            <h1>Women</h1>
+            <p>Evening elegance, tailored pieces, footwear, and structured leather goods</p>
+            <a href="bags.html" class="hero-cta">Explore Women's Bags</a>
+        </div>
+    </div>
+
+    <section class="recommended-bar" aria-labelledby="women-edit-heading">
+        <div class="recommended-header">
+            <h2 id="women-edit-heading" class="recommended-title">Women Edit</h2>
+            <a href="collections.html" class="recommended-more">All Collections</a>
+        </div>
+
+        <div class="recommended-track">
+            <article class="recommended-card">
+                <a href="collections.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Women footwear edit" width="400" height="480" loading="lazy">
+                    </div>
+                    <span class="recommended-label">Women Footwear</span>
+                </a>
+            </article>
+
+            <article class="recommended-card">
+                <a href="bags.html" class="recommended-link">
+                    <div class="recommended-thumb">
+                        <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
+                            alt="Women structured leather handbag" width="400" height="480" loading="lazy">
+                    </div>
+                    <span class="recommended-label">Women's Bags &amp; Leather Goods</span>
+                </a>
+            </article>
+        </div>
+    </section>
+
+    <hr>
+
+    <!-- Footer columns created with Google Gemini to mirror the homepage footer structure -->
+    <section class="footer-columns" aria-label="Site sections">
+        <div class="footer-col">
+            <h2>Collections</h2>
+            <a href="women.html">Women</a>
+            <a href="men.html">Men</a>
+            <a href="bags.html">Bags</a>
+            <a href="collections.html">All Collections</a>
+        </div>
+        <div class="footer-col">
+            <h2>Experience</h2>
+            <a href="home-objects.html">Home &amp; Objects</a>
+            <a href="stores.html">Boutiques &amp; Stores</a>
+            <a href="account.html">Account</a>
+        </div>
+        <div class="footer-col">
+            <h2>Client Care</h2>
+            <a href="contacts.html">Contacts</a>
+            <a href="returns.html">Returns &amp; Delivery</a>
+        </div>
+        <div class="footer-col">
+            <h2>Giuseppe Rambaldi</h2>
+            <a href="presentation.html">Presentation</a>
+            <a href="index.html">Homepage</a>
+        </div>
+    </section>
+
+    <div class="top-bar">
+        <div class="social-icons">
+            <p>Follow us on:</p>
+            <i class="fa fa-facebook-f" aria-label="Facebook" role="img"></i>
+            <i class="fa fa-instagram" aria-label="Instagram" role="img"></i>
+            <i class="fa fa-youtube-play" aria-label="YouTube" role="img"></i>
+        </div>
+
+        <!-- The original social media and payment icons come from W3C. They don't work since there are no real social media accounts since the subject of the site (Giuseppe Rambaldi) is not real. At first the icons didn't appear and so I asked Google Gemini to give me the link to Fontawesome to put in the link section. -->
+        <!-- The div element comes from W3C -->
+
+        <div class="payment-icons">
+            <i class="fa fa-cc-paypal" aria-label="PayPal" role="img"></i>
+            <i class="fa fa-cc-mastercard" aria-label="Mastercard" role="img"></i>
+            <i class="fa fa-cc-visa" aria-label="Visa" role="img"></i>
+        </div>
+    </div>
+
+    <!-- The footer element originally came from W3C. Gemini told me how to implement the footer class in order to put a black background. It also told me how put the words on the left. -->
+    <footer class="footer">
+        Copyright &copy; 2026 Giuseppe Rambaldi - All rights reserved
+    </footer>
+    <!-- I chose a color scheme with light grey, dark grey and black because it fitted the elegant atmosphere of an elegant website -->
+
+    <div class="return-banner">
+        <a href="index.html">Get back to the homepage</a>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+
+
+</html>
