@@ -20,9 +20,10 @@ body {
 
 /* Navigation bar styles — origin: navigation layout adapted from W3C and styled with Google Gemini */
 .navigationbar {
-  position: relative;
+  position: sticky;
   top: 0;
   left: 0;
+  z-index: 100;
   width: 100%;
   max-width: 100%;
   background-color: #ffffff;
