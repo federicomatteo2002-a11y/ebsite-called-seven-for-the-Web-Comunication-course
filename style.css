@@ -6,6 +6,7 @@
   top: 0;
   z-index: 100;
   background-color: transparent;
+  max-width: 100%;
 }
 /* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
 
@@ -15,11 +16,14 @@
   top: 0;
   left: 0;
   width: 100%;
+  max-width: 100%;
   background-color: transparent;
   color: white;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px 12px;
   padding: 12px 24px;
   box-sizing: border-box;
   transition: background-color 0.3s, color 0.3s;
@@ -28,6 +32,7 @@
 .navigationbar a {
   color: inherit;
   padding: 6px 10px;
+  white-space: nowrap;
 }
 
 .navigationbar a:hover,
@@ -50,6 +55,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* Search overlay styles — origin: adapted from Stack Overflow search overlay concept with Google Gemini */
@@ -60,7 +67,9 @@
   z-index: 99999;
   background-color: #ffffff;
   overflow-y: auto;
+  overflow-x: hidden;
   padding: 32px 20px;
+  box-sizing: border-box;
 }
 
 .search-overlay[hidden] {
@@ -154,6 +163,7 @@
   padding: 0 16px;
   margin: 0;
   box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .visuallyhidden {
@@ -194,6 +204,8 @@
   list-style: none;
   padding: 0 10%;
   margin: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -203,9 +215,11 @@
   flex: 0 0 320px;
   scroll-snap-align: start;
   min-width: 220px;
+  max-width: 100%;
   display: flex;
   flex-direction: column;
   height: auto;
+  box-sizing: border-box;
 }
 
 .slide img {
@@ -289,10 +303,12 @@ a:hover {
   text-decoration: underline;
 }
 
-body,
-html {
+html,
+body {
   min-height: 100%;
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 h1 {
@@ -390,6 +406,8 @@ h1 {
 /* Site top CSS — origin: brand header bar created with Google Gemini */
 .site-top {
   width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -397,9 +415,12 @@ h1 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
   color: #111111;
   padding: 12px 24px;
   border-bottom: 1px solid #e0e0e0;
+  box-sizing: border-box;
 }
 
 .brand-logo {
@@ -413,6 +434,7 @@ h1 {
 
 .brand-utils {
   display: flex;
+  flex-wrap: wrap;
   gap: 18px;
   font-size: 12px;
 }
@@ -476,6 +498,7 @@ h1 {
 .announcement-viewport {
   flex: 1;
   min-width: 0;
+  max-width: 100%;
   overflow: hidden;
   padding: 0 110px;
   box-sizing: border-box;
@@ -531,9 +554,11 @@ h1 {
 .hero-image {
   position: relative;
   width: 100%;
+  max-width: 100%;
   height: 450px;
   overflow: hidden;
   background-color: #141414;
+  box-sizing: border-box;
 }
 
 .hero-split {
@@ -573,6 +598,8 @@ h1 {
   transform: translate(-50%, -50%);
   color: white;
   z-index: 2;
+  max-width: calc(100% - 32px);
+  box-sizing: border-box;
 }
 
 .hero-cta {
@@ -594,12 +621,16 @@ h1 {
 .recommended-bar {
   padding: 28px 24px;
   border-top: 1px solid #e0e0e0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .recommended-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
@@ -623,12 +654,15 @@ h1 {
 .recommended-track {
   display: flex;
   gap: 16px;
+  max-width: 100%;
   overflow-x: auto;
   padding-bottom: 6px;
+  box-sizing: border-box;
 }
 
 .recommended-card {
   flex: 0 0 240px;
+  max-width: 100%;
   border: 1px solid #e0e0e0;
   padding: 10px;
   box-sizing: border-box;
@@ -677,12 +711,17 @@ h1 {
   align-items: center;
   margin-top: 20px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
+  gap: 12px;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .social-icons {
   color: black;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-start;
   align-items: center;
   gap: 10px;
@@ -691,6 +730,7 @@ h1 {
 .payment-icons {
   color: black;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
@@ -703,10 +743,13 @@ h1 {
   gap: 24px;
   padding: 24px;
   border-top: 1px solid #e0e0e0;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 .footer-col {
   flex: 1 1 200px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -723,6 +766,9 @@ h1 {
 /* Bottom footer and return link — origin: adapted from W3C with Google Gemini */
 .footer {
   padding: 10px 20px;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
 }
 
 .return-banner {
@@ -731,6 +777,8 @@ h1 {
   padding: 10px 20px;
   display: flex;
   justify-content: center;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Seasonal controls & salutation bar — origin: custom seasonal theme styles created with Google Gemini */
@@ -738,6 +786,8 @@ h1 {
   padding: 12px 24px;
   font-size: 13px;
   color: #111111;
+  max-width: 100%;
+  box-sizing: border-box;
   transition: background-color 300ms ease, color 300ms ease;
 }
 
@@ -770,6 +820,10 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 
 /* Responsive breakpoints — origin: media queries tailored with Google Gemini */
 @media screen and (max-width: 650px) {
+  .navigationbar {
+    padding: 10px 14px;
+  }
+
   .carousel {
     padding: 0;
   }
@@ -785,7 +839,8 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 
   .slide {
     flex: 0 0 100%;
-    min-width: 100%;
+    min-width: 0;
+    width: 100%;
   }
 
   .recommended-bar {
