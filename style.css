@@ -1,4 +1,3 @@
-
 /* CSS OF THE MAIN PAGE */
 
 /* START: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
@@ -10,7 +9,7 @@
 }
 /* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
 
-/* Added position fixed to the navigation bar so that it remains visible at the top of the page when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background transparent and the text white like in the Armani website. To maintain the navigation banner in the top of the page it said to put right: 0, left: 0 and width: 100%. */
+/* Navigation bar styles */
 .navigationbar {
   position: relative;
   top: 0;
@@ -26,23 +25,16 @@
   transition: background-color 0.3s, color 0.3s;
 }
 
-/* The original code for the navbar came from W3C. Then I modified them manually. */
-
-/* Change the color of links on hover */
-.navigationbar a:hover {
-  background-color: #ddd;
-  color: black;
-  text-decoration: underline;
+.navigationbar a {
+  color: inherit;
 }
 
-/* Add a color to the active/current link */
+.navigationbar a:hover,
 .navigationbar a.active {
   background-color: #ddd;
   color: black;
   text-decoration: underline;
 }
-
-/* Added a transition effect for the background color and text color when scrolling. The suggestion was given by Gemini. I started typing and the Inline Suggestions function completed the text. Then I modified it manually to make the background white and the text black like in the Armani website. */
 
 .scrolled {
   background-color: white;
@@ -57,53 +49,7 @@
   gap: 8px;
 }
 
-/* This part of the code comes from W3C */
-
-/* Style the search box inside the navigation bar */
-.navigationbar input[type=text] {
-  float: right;
-  padding: 6px;
-  border: none;
-  margin-top: 8px;
-  margin-right: 16px;
-  font-size: 17px;
-}
-
-/* When the screen is less than 600px wide, stack the links and the search field vertically instead of horizontally */
-@media screen and (max-width: 600px) {
-  .navigationbar a,
-  .navigationbar input[type=text] {
-    float: none;
-    display: block;
-    text-align: left;
-    width: 100%;
-    margin: 0;
-    padding: 14px;
-  }
-
-  .navigationbar input[type=text] {
-    border: 1px solid lightgray;
-  }
-}
-
-/* This code for the searchbar was created by Gemini. */
-
-.search-panel {
-  display: none;
-  position: fixed;
-  top: 60px;
-  left: 0;
-  width: 100%;
-  background-color: white;
-  color: black;
-  padding: 20px;
-}
-
-.search-panel.open {
-  display: block;
-}
-
-/* This search panel code was originally created by the user called chill on stack overflow and then modified by Gemini */
+/* Search overlay styles */
 .search-overlay {
   display: none;
   position: fixed;
@@ -196,83 +142,9 @@
   height: auto;
   vertical-align: middle;
 }
-/* End of the part about the search panel code */
+/* End of the search panel code */
 
-/* This popup code was taken from W3C */
-
-/* Popup container */
-.popup {
-  position: relative;
-  display: inline-block;
-  cursor: pointer;
-}
-
-/* The actual popup (wider and colorful in the bottom-right corner) */
-.popup .popuptext {
-  visibility: hidden;
-  width: 280px;
-  max-width: calc(100vw - 40px);
-  background: linear-gradient(135deg, #1b365d 0%, #2c5282 100%);
-  color: #ffffff;
-  border: 1px solid #4a77b5;
-  box-shadow: 0 10px 24px rgba(27, 54, 93, 0.28);
-  text-align: center;
-  border-radius: 10px;
-  padding: 12px 16px;
-  font-size: 13px;
-  line-height: 1.45;
-  box-sizing: border-box;
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 999;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-/* Popup arrow */
-.popup .popuptext::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  right: 24px;
-  border-width: 6px;
-  border-style: solid;
-  border-color: #2c5282 transparent transparent transparent;
-}
-
-/* Toggle this class when clicking on the popup container (hide and show the popup) */
-.popup .show {
-  visibility: visible;
-  -webkit-animation: fadeIn 0.3s;
-  animation: fadeIn 0.3s;
-}
-
-/* Add animation (fade in the popup) */
-@-webkit-keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 100%; }
-}
-
-.popup-gender-actions {
-  position: fixed;
-  bottom: 64px;
-  right: 20px;
-  display: flex;
-  gap: 8px;
-  z-index: 1000;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-/* End of the popup part */
-
-/* For the mini pop up for the products */
-
-/* for the purse carousel */
+/* Carousel for bags and accessories */
 .carousel {
   position: relative;
   width: 100%;
@@ -294,7 +166,6 @@
   border: 0;
 }
 
-/* START: Carousel navigation controls added by Gemini */
 .carousel-controls {
   display: flex;
   gap: 8px;
@@ -314,14 +185,12 @@
 .carousel-btn:hover {
   opacity: 0.75;
 }
-/* END: Carousel navigation controls added by Gemini */
 
 .carousel-track {
   display: flex;
   gap: 1rem;
   list-style: none;
   padding: 0 10%;
-  /* lets neighboring slides peek on both sides */
   margin: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -330,7 +199,6 @@
 
 .slide {
   flex: 0 0 320px;
-  /* smaller than 100% so nearby images stay visible */
   scroll-snap-align: start;
   min-width: 220px;
   display: flex;
@@ -342,7 +210,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
 }
 
@@ -412,33 +280,11 @@ a:hover {
   text-decoration: underline;
 }
 
-body {
+body,
+html {
+  min-height: 100%;
+  margin: 0;
   background-color: white;
-}
-
-/* This part regarding top nav bar is taken from W3Schools and modified to fit the website's style. I asked to gemini how to modify it to make it look that of the Armani experience page. I typed the text that it said. Vscode completed some lines of text as I typed. */
-
-/* Add a black background color to the top navigation bar */
-.topnav {
-  overflow: hidden;
-  background-color: black;
-}
-
-/* Style the links inside the navigation bar */
-.topnav a {
-  float: left;
-  display: block;
-  color: white;
-  text-align: center;
-  padding: 14px 16px;
-  text-decoration: none;
-  font-size: 17px;
-}
-
-/* Style the "active" element to highlight the current page */
-.topnav a.active {
-  background-color: dodgerblue;
-  color: white;
 }
 
 h1 {
@@ -447,8 +293,7 @@ h1 {
   font-variant: small-caps;
 }
 
-/* Part about the pop up promo modal */
-
+/* Promo modal */
 .promo-modal {
   display: none;
   position: fixed;
@@ -522,30 +367,6 @@ h1 {
   margin: 0 0 24px;
 }
 
-.promo-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.promo-btn {
-  display: block;
-  width: 100%;
-  padding: 11px 16px;
-  text-align: center;
-  text-decoration: none;
-  color: #222222;
-  border: 1px solid #8f8c89;
-  background-color: transparent;
-  box-sizing: border-box;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.promo-btn:hover {
-  background-color: #222222;
-  color: #ffffff;
-}
-
 @media screen and (max-width: 650px) {
   .promo-card {
     flex-direction: column;
@@ -558,16 +379,12 @@ h1 {
   }
 }
 
-/* End of the promo popup part */
-
-/* site top CSS */
-
+/* Site top CSS */
 .site-top {
   width: 100%;
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Top bar with GIUSEPPE RAMBALDI brand name */
 .brand-bar {
   display: flex;
   justify-content: space-between;
@@ -602,7 +419,7 @@ h1 {
   text-decoration: underline;
 }
 
-/* START: Main black announcement bar styles */
+/* START: Main announcement bar styles */
 .announcement-bar {
   position: relative;
   display: flex;
@@ -619,9 +436,7 @@ h1 {
   max-width: 100%;
   transition: background-color 300ms ease, color 300ms ease;
 }
-/* END: Main black announcement bar styles */
 
-/* START: Controls wrapper styles */
 .announcement-controls {
   position: absolute;
   left: 24px;
@@ -629,17 +444,14 @@ h1 {
   align-items: center;
   gap: 8px;
   color: #cccccc;
+  z-index: 2;
 }
-/* END: Controls wrapper styles */
 
-/* START: Counter text styles */
 .announcement-counter {
   font-size: 11px;
   letter-spacing: 0.5px;
 }
-/* END: Counter text styles */
 
-/* START: Arrow buttons and hover styles */
 .announcement-arrow {
   background: transparent;
   border: none;
@@ -653,17 +465,7 @@ h1 {
 .announcement-arrow:hover {
   opacity: 0.7;
 }
-/* END: Arrow buttons and hover styles */
 
-/* START: Announcement text styles */
-.announcement-text {
-  margin: 0;
-  text-align: center;
-  padding: 0 90px;
-}
-/* END: Announcement text styles */
-
-/* Moving announcement bar ticker (reverse direction) created with Google Gemini */
 .announcement-viewport {
   flex: 1;
   min-width: 0;
@@ -700,7 +502,6 @@ h1 {
   }
 }
 
-/* START: Mobile responsive styles */
 @media screen and (max-width: 650px) {
   .announcement-bar {
     flex-direction: column;
@@ -716,28 +517,15 @@ h1 {
     width: 100%;
     padding: 0;
   }
-
-  .announcement-text {
-    padding: 0;
-  }
 }
-/* END: Mobile responsive styles */
+/* END: Main announcement bar styles */
 
-/* End of the top bar CSS */
-
-body,
-html {
-  min-height: 100%;
-}
-
-/* The hero image */
-
+/* Hero sections */
 .hero-image {
   position: relative;
   width: 100%;
   height: 450px;
   overflow: hidden;
-  /* Prevent images from overflowing the container */
 }
 
 .hero-split {
@@ -757,11 +545,9 @@ html {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Crop cleanly without stretching */
   display: block;
 }
 
-/* Dark overlay so text remains readable over the image */
 .hero-image::after {
   content: "";
   position: absolute;
@@ -770,7 +556,6 @@ html {
   z-index: 1;
 }
 
-/* Place text in the middle of the image */
 .hero-text {
   text-align: center;
   position: absolute;
@@ -779,6 +564,21 @@ html {
   transform: translate(-50%, -50%);
   color: white;
   z-index: 2;
+}
+
+.hero-cta {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 18px;
+  color: white;
+  border: 1px solid white;
+  text-decoration: none;
+}
+
+.hero-cta:hover {
+  background-color: white;
+  color: black;
+  text-decoration: none;
 }
 
 /* START: Recommended products bar styles */
@@ -870,7 +670,6 @@ html {
   padding: 16px 24px;
   align-items: center;
   margin-top: 20px;
-  /* Space above the top bar */
   display: flex;
   justify-content: space-between;
 }
@@ -882,7 +681,6 @@ html {
   justify-content: flex-start;
   align-items: center;
   gap: 10px;
-  /* Space between icons */
 }
 
 .payment-icons {
@@ -892,7 +690,6 @@ html {
   justify-content: flex-end;
   align-items: center;
   gap: 10px;
-  /* Space between icons */
 }
 
 /* START: 4-column footer section using Flexbox */
@@ -935,7 +732,6 @@ html {
   justify-content: center;
 }
 
-/* Subtle styling for the cookie salutation banner — adapted from the 80-cookies exercise (ale66/learn-web) and refined with Google Gemini */
 .salutation {
   padding: 12px 24px;
   font-size: 13px;
@@ -944,7 +740,6 @@ html {
   transition: background-color 300ms ease, color 300ms ease;
 }
 
-/* START: Manual seasonal theme buttons styling (adapted from seasonal-styles.css and refined with Google Gemini) */
 #seasonControls {
   display: flex;
   flex-wrap: wrap;
@@ -965,7 +760,6 @@ html {
 [data-season-btn]:hover {
   opacity: 0.85;
 }
-/* END: Manual seasonal theme buttons styling */
 
 /* START: Subtle A/B group A refinement using descendant combinator and ::after pseudo-element */
 /* Origin: ale66/learn-web advanced CSS notes, modified by Google Gemini */
@@ -975,7 +769,6 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 }
 /* END: Subtle A/B group A refinement */
 
-/* Rifinitura schermi piccoli (smartphone) */
 @media screen and (max-width: 600px) {
   .hero-image {
     height: 360px;
