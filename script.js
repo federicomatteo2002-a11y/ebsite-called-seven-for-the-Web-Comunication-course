@@ -145,14 +145,14 @@ const SEARCH_CATALOG = [
     name: "Minimalist Structured Bag",
     brand: "ATELIER",
     category: "women bags handbag leather black",
-    href: "bags.html",
+    href: "collections.html",
     image: "https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
   },
   {
     name: "Matte Black Leather Tote",
     brand: "ATELIER",
     category: "men bags tote leather black",
-    href: "bags.html",
+    href: "collections.html",
     image: "https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
   },
   {
