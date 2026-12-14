@@ -224,7 +224,8 @@ body {
 
 .carousel-controls {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
   margin: 8px 0;
 }
 
@@ -1161,4 +1162,3 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
     margin-top: 16px;
   }
 }
-
