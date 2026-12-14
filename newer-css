@@ -48,4 +48,9 @@
     border: 1px solid #ccc;
   }}
 
+/* nav */
+
+nav {
+  display: block;
+}
 
