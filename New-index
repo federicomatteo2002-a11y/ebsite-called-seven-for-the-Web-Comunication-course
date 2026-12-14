@@ -2,12 +2,17 @@
 <html lang="en">
 <head>
 <!-- This boilerplate comes from W3C -->
+
+<!-- Added article tag from W3C -->
+
   <title>Title of the document</title>
 </head>
 <body>
 
 <h1>This is a heading</h1>
 <p>This is a paragraph.</p>
+
+
 
 </body>
 </html>
