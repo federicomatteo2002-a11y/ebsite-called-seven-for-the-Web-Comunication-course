@@ -1,5 +1,19 @@
 /* CSS OF THE MAIN PAGE — adapted from W3C / standard CSS and refined with Google Gemini */
 
+:root {
+  --bg-surface: #ffffff;
+  --bg-muted: #fafafa;
+  --bg-subtle: #f7f7f7;
+  --bg-dark: #141414;
+  --text-primary: #111111;
+  --text-secondary: #222222;
+  --text-muted: #555555;
+  --border-light: #e0e0e0;
+  --border-subtle: #ececec;
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+}
+
 html {
   min-height: 100%;
   margin: 0;
@@ -18,28 +32,25 @@ body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   max-width: 100%;
 }
 /* END: Sticky wrapper so the navigation bar starts below top bars and moves/stays on scroll */
 
 /* Navigation bar styles — origin: navigation layout adapted from W3C and styled with Google Gemini */
 .navigationbar {
-  position: sticky;
-  top: 0;
-  left: 0;
-  z-index: 100;
+  position: relative;
   width: 100%;
   max-width: 100%;
-  background-color: #ffffff;
-  color: #111111;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 8px 12px;
   padding: 12px 24px;
   box-sizing: border-box;
-  transition: background-color 0.3s, color 0.3s;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .navigationbar a {
@@ -50,26 +61,29 @@ body {
 
 .navigationbar a:hover,
 .navigationbar a.active {
-  background-color: #ddd;
-  color: black;
+  background-color: #dddddd;
+  color: #000000;
   text-decoration: underline;
 }
 
 .scrolled {
-  background-color: white;
-  color: black;
+  background-color: var(--bg-surface);
+  color: #000000;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  transition: background-color 0.3s, color 0.3s;
 }
 
-.navigation-left {
-  justify-self: start;
+.navigation-left,
+.navigation-right {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   min-width: 0;
   max-width: 100%;
+}
+
+.navigation-left {
+  justify-self: start;
 }
 
 .navigation-center {
@@ -82,12 +96,6 @@ body {
 
 .navigation-right {
   justify-self: end;
-  align-items: center;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  min-width: 0;
-  max-width: 100%;
 }
 
 /* Search overlay styles — origin: adapted from Stack Overflow search overlay concept with Google Gemini */
@@ -96,14 +104,17 @@ body {
   position: fixed;
   inset: 0;
   z-index: 99999;
-  background-color: #ffffff;
+  background-color: var(--bg-surface);
   overflow-y: auto;
   overflow-x: hidden;
   padding: 32px 20px;
   box-sizing: border-box;
 }
 
-.search-overlay[hidden] {
+.search-overlay[hidden],
+.search-overlay[hidden].is-open,
+.search-overlay[hidden].active,
+.search-overlay[hidden].open {
   display: none;
 }
 
@@ -129,7 +140,7 @@ body {
   width: 100%;
   padding: 14px 16px;
   font-size: 16px;
-  border: 1px solid #ccc;
+  border: 1px solid #cccccc;
   margin-bottom: 20px;
   box-sizing: border-box;
 }
@@ -143,14 +154,14 @@ body {
 
 .brand-tabs button {
   padding: 10px 16px;
-  border: 1px solid #ddd;
-  background: #f7f7f7;
+  border: 1px solid #dddddd;
+  background: var(--bg-subtle);
   cursor: pointer;
 }
 
 .brand-tabs button.active {
-  border-color: #111;
-  background: #fff;
+  border-color: var(--text-primary);
+  background: var(--bg-surface);
   font-weight: 600;
 }
 
@@ -163,7 +174,7 @@ body {
 /* Gallery styles adapted from Stack Overflow (https://stackoverflow.com/questions/66759083/creating-a-product-gallery, answer https://stackoverflow.com/a/66759313 by user nad, CC BY-SA 4.0) */
 .gallery {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: flex-start;
   flex-direction: row;
   flex-wrap: wrap;
@@ -174,15 +185,17 @@ body {
   flex-basis: 50%;
   max-width: 50%;
   min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  line-height: 400px;
   box-sizing: border-box;
 }
 
 .gallery__item img {
   max-width: 100%;
   height: auto;
-  vertical-align: middle;
+  display: block;
 }
 /* End of the search panel code */
 
@@ -216,16 +229,18 @@ body {
 }
 
 .carousel-btn {
-  background-color: #141414;
-  color: #ffffff;
+  background-color: var(--bg-dark);
+  color: var(--bg-surface);
   border: none;
   padding: 6px 12px;
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
+  transition: opacity var(--transition-fast);
 }
 
-.carousel-btn:hover {
+.carousel-btn:hover,
+.carousel-btn:focus-visible {
   opacity: 0.75;
 }
 
@@ -263,7 +278,7 @@ body {
 
 .slide a {
   display: inline-block;
-  color: black;
+  color: #000000;
   text-decoration: none;
   margin-top: 8px;
 }
@@ -277,14 +292,15 @@ body {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  color: black;
+  color: #000000;
 }
 
 .slide-link span {
   margin-top: 8px;
 }
 
-.slide-link:hover span {
+.slide-link:hover span,
+.slide-link:focus-visible span {
   text-decoration: underline;
 }
 
@@ -324,13 +340,14 @@ body {
 
 /* Base links, document and headings — origin: W3C / standard CSS refined with Google Gemini */
 a {
-  color: black;
+  color: #000000;
   text-decoration: none;
-  transition: color 0.2s ease, background-color 0.2s ease;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-a:hover {
-  color: gray;
+a:hover,
+a:focus-visible {
+  color: #666666;
   text-decoration: underline;
 }
 
@@ -361,8 +378,8 @@ h1 {
   display: flex;
   max-width: 780px;
   width: 100%;
-  background-color: #ffffff;
-  color: #222222;
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
   border: 1px solid #b8b5b2;
   padding: 18px;
   gap: 24px;
@@ -387,13 +404,14 @@ h1 {
   line-height: 1;
   color: #b91c1c;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
 }
 
-.promo-close:hover {
+.promo-close:hover,
+.promo-close:focus-visible {
   background-color: #b91c1c;
   border-color: #b91c1c;
-  color: #ffffff;
+  color: var(--bg-surface);
 }
 
 .promo-media {
@@ -429,24 +447,6 @@ h1 {
   margin: 0 0 24px;
 }
 
-@media screen and (max-width: 650px) {
-  .promo-card {
-    flex-direction: column;
-    gap: 16px;
-    padding-top: 52px;
-  }
-
-  .promo-close {
-    top: 12px;
-    right: 12px;
-  }
-
-  .promo-media {
-    flex: none;
-    width: 100%;
-  }
-}
-
 /* Site top CSS — origin: brand header bar created with Google Gemini */
 .site-top {
   width: 100%;
@@ -461,9 +461,9 @@ h1 {
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  color: #111111;
+  color: var(--text-primary);
   padding: 12px 24px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-light);
   box-sizing: border-box;
 }
 
@@ -472,7 +472,7 @@ h1 {
   font-weight: 500;
   letter-spacing: 3px;
   text-decoration: none;
-  color: #111111;
+  color: var(--text-primary);
   text-transform: uppercase;
 }
 
@@ -485,10 +485,11 @@ h1 {
 
 .brand-utils a {
   text-decoration: none;
-  color: #222222;
+  color: var(--text-secondary);
 }
 
-.brand-utils a:hover {
+.brand-utils a:hover,
+.brand-utils a:focus-visible {
   text-decoration: underline;
 }
 
@@ -500,14 +501,14 @@ h1 {
   justify-content: center;
   min-height: 36px;
   padding: 6px 24px;
-  background-color: #141414;
-  color: #ffffff;
+  background-color: var(--bg-dark);
+  color: var(--bg-surface);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 12px;
   box-sizing: border-box;
   overflow: hidden;
   max-width: 100%;
-  transition: background-color 300ms ease, color 300ms ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 .announcement-controls {
@@ -533,9 +534,11 @@ h1 {
   line-height: 1;
   padding: 0 4px;
   cursor: pointer;
+  transition: opacity var(--transition-fast);
 }
 
-.announcement-arrow:hover {
+.announcement-arrow:hover,
+.announcement-arrow:focus-visible {
   opacity: 0.7;
 }
 
@@ -556,7 +559,8 @@ h1 {
   animation: announcement-scroll-reverse 18s linear infinite;
 }
 
-.announcement-bar:hover .announcement-marquee {
+.announcement-bar:hover .announcement-marquee,
+.announcement-bar:focus-within .announcement-marquee {
   animation-play-state: paused;
 }
 
@@ -575,23 +579,6 @@ h1 {
     transform: translateX(0);
   }
 }
-
-@media screen and (max-width: 650px) {
-  .announcement-bar {
-    flex-direction: column;
-    gap: 4px;
-    padding: 8px 14px;
-  }
-
-  .announcement-controls {
-    position: static;
-  }
-
-  .announcement-viewport {
-    width: 100%;
-    padding: 0;
-  }
-}
 /* END: Main announcement bar styles */
 
 /* Hero sections — origin: hero banner adapted from W3C and styled with Google Gemini */
@@ -602,7 +589,7 @@ h1 {
   min-height: 450px;
   height: auto;
   overflow: hidden;
-  background-color: #141414;
+  background-color: var(--bg-dark);
   box-sizing: border-box;
 }
 
@@ -641,7 +628,7 @@ h1 {
   text-align: center;
   position: relative;
   padding: 48px 16px;
-  color: white;
+  color: #ffffff;
   z-index: 2;
   max-width: calc(100% - 32px);
   margin: 0 auto;
@@ -661,14 +648,16 @@ h1 {
   display: inline-block;
   margin-top: 10px;
   padding: 8px 18px;
-  color: white;
-  border: 1px solid white;
+  color: #ffffff;
+  border: 1px solid #ffffff;
   text-decoration: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.hero-cta:hover {
-  background-color: white;
-  color: black;
+.hero-cta:hover,
+.hero-cta:focus-visible {
+  background-color: #ffffff;
+  color: #000000;
   text-decoration: none;
 }
 
@@ -676,9 +665,9 @@ h1 {
 details {
   max-width: 100%;
   margin: 0;
-  background-color: #fafafa;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
+  background-color: var(--bg-muted);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
   font-family: Arial, Helvetica, sans-serif;
   box-sizing: border-box;
 }
@@ -690,13 +679,13 @@ details > summary {
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #111111;
-  background-color: #ffffff;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
 details > summary::-webkit-details-marker {
@@ -707,24 +696,25 @@ details > summary::after {
   content: "+";
   font-size: 18px;
   font-weight: 400;
-  color: #555555;
-  transition: transform 0.2s ease, color 0.2s ease;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
 }
 
 details[open] > summary::after {
   content: "−";
-  color: #111111;
+  color: var(--text-primary);
 }
 
-details > summary:hover {
+details > summary:hover,
+details > summary:focus-visible {
   background-color: #f4f4f4;
   color: #000000;
 }
 
 .dropdown-content {
   padding: 12px 24px 20px;
-  background-color: #fafafa;
-  border-top: 1px solid #ececec;
+  background-color: var(--bg-muted);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .dropdown-list {
@@ -740,17 +730,18 @@ details > summary:hover {
   display: inline-block;
   padding: 4px 0;
   font-size: 14px;
-  color: #222222;
+  color: var(--text-secondary);
   text-decoration: none;
-  transition: color 0.2s ease, padding-left 0.2s ease;
+  transition: color var(--transition-fast), padding-left var(--transition-fast);
 }
 
 .dropdown-list li:first-child a {
   font-weight: 600;
-  color: #111111;
+  color: var(--text-primary);
 }
 
-.dropdown-list li a:hover {
+.dropdown-list li a:hover,
+.dropdown-list li a:focus-visible {
   color: #000000;
   text-decoration: underline;
   padding-left: 4px;
@@ -759,7 +750,7 @@ details > summary:hover {
 /* START: Recommended products bar styles — origin: custom horizontal product strip created with Google Gemini */
 .recommended-bar {
   padding: 28px 24px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-light);
   max-width: 100%;
   box-sizing: border-box;
   overflow-x: hidden;
@@ -779,14 +770,14 @@ details > summary:hover {
   font-weight: 500;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--text-primary);
 }
 
 .recommended-more {
   font-size: 12px;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  color: #111111;
+  color: var(--text-primary);
   text-decoration: underline;
 }
 
@@ -802,7 +793,7 @@ details > summary:hover {
 .recommended-card {
   flex: 0 0 240px;
   max-width: 100%;
-  border: 1px solid #e0e0e0;
+  border: 1px solid var(--border-light);
   padding: 10px;
   box-sizing: border-box;
 }
@@ -811,7 +802,7 @@ details > summary:hover {
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  color: #111111;
+  color: var(--text-primary);
 }
 
 .recommended-thumb {
@@ -828,24 +819,26 @@ details > summary:hover {
   transition: transform 0.5s ease;
 }
 
-.recommended-link:hover .recommended-thumb img {
+.recommended-link:hover .recommended-thumb img,
+.recommended-link:focus-visible .recommended-thumb img {
   transform: scale(1.04);
 }
 
 .recommended-label {
   margin-top: 10px;
   font-size: 13px;
-  color: #111111;
+  color: var(--text-primary);
 }
 
-.recommended-link:hover .recommended-label {
+.recommended-link:hover .recommended-label,
+.recommended-link:focus-visible .recommended-label {
   text-decoration: underline;
 }
 /* END: Recommended products bar styles */
 
 /* Social & payment bar — origin: W3C structure adapted with Google Gemini */
 .top-bar {
-  color: black;
+  color: #000000;
   padding: 16px 24px;
   align-items: center;
   margin-top: 20px;
@@ -857,22 +850,21 @@ details > summary:hover {
   box-sizing: border-box;
 }
 
-.social-icons {
-  color: black;
+.social-icons,
+.payment-icons {
+  color: #000000;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-start;
   align-items: center;
   gap: 10px;
 }
 
+.social-icons {
+  justify-content: flex-start;
+}
+
 .payment-icons {
-  color: black;
-  display: flex;
-  flex-wrap: wrap;
   justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
 }
 
 /* START: 4-column footer section using Flexbox — origin: W3C / Flexbox layout adapted with Google Gemini */
@@ -881,7 +873,7 @@ details > summary:hover {
   flex-wrap: wrap;
   gap: 24px;
   padding: 24px;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-light);
   max-width: 100%;
   box-sizing: border-box;
 }
@@ -904,7 +896,7 @@ details > summary:hover {
 
 /* Bottom footer (black) and return banner (white) — origin: adapted from W3C with Google Gemini */
 .footer {
-  background-color: #141414;
+  background-color: var(--bg-dark);
   color: #ffffff;
   padding: 12px 24px;
   max-width: 100%;
@@ -913,9 +905,9 @@ details > summary:hover {
 }
 
 .return-banner {
-  background-color: #ffffff;
-  color: #111111;
-  border-top: 1px solid #e0e0e0;
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  border-top: 1px solid var(--border-light);
   align-items: center;
   padding: 12px 24px;
   display: flex;
@@ -925,17 +917,17 @@ details > summary:hover {
 }
 
 .return-banner a {
-  color: #111111;
+  color: var(--text-primary);
 }
 
 /* Salutation bar — origin: adapted from Ale66 lessons and refined with Google Gemini */
 .salutation {
   padding: 12px 24px;
   font-size: 13px;
-  color: #111111;
+  color: var(--text-primary);
   max-width: 100%;
   box-sizing: border-box;
-  transition: background-color 300ms ease, color 300ms ease;
+  transition: background-color var(--transition-base), color var(--transition-base);
 }
 
 /* START: Subtle A/B group A refinement using descendant combinator and ::after pseudo-element */
@@ -945,94 +937,6 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
   font-weight: normal;
 }
 /* END: Subtle A/B group A refinement */
-
-/* Responsive breakpoints — origin: media queries tailored with Google Gemini */
-@media screen and (max-width: 650px) {
-  .navigationbar {
-    padding: 10px 14px;
-  }
-
-  .carousel {
-    padding: 0;
-  }
-
-  .carousel-controls {
-    padding: 0 12px;
-  }
-
-  .carousel-track {
-    padding: 0;
-    gap: 0;
-  }
-
-  .slide {
-    flex: 0 0 100%;
-    min-width: 0;
-    width: 100%;
-  }
-
-  .recommended-bar {
-    padding: 20px 12px;
-  }
-
-  .recommended-card {
-    flex: 0 0 100%;
-    width: 100%;
-  }
-
-  .gallery__item {
-    width: 100%;
-    flex-basis: 100%;
-    max-width: 100%;
-    min-height: 260px;
-    line-height: normal;
-  }
-
-  details > summary,
-  .dropdown-content {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .footer-columns,
-  .top-bar,
-  .salutation {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  .hero-image {
-    min-height: 360px;
-  }
-
-  .hero-split {
-    flex-direction: column;
-    height: 360px;
-  }
-
-  .hero-split img {
-    width: 100%;
-    height: 50%;
-  }
-}
-
-@media screen and (max-width: 480px) {
-  .brand-bar {
-    padding: 10px 14px;
-    gap: 10px;
-  }
-
-  .brand-logo {
-    font-size: 15px;
-    letter-spacing: 1.5px;
-  }
-
-  .brand-utils {
-    gap: 12px;
-  }
-}
 
 /* START: Search gallery and hover image swap enhancements — origin: custom gallery styles added with Google Gemini */
 .search-gallery {
@@ -1060,7 +964,7 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 .search-gallery__status {
   margin: 0;
   font-size: 13px;
-  color: #555555;
+  color: var(--text-muted);
 }
 
 .search-gallery__grid {
@@ -1129,3 +1033,121 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
   font-weight: 500;
 }
 /* END: Search gallery and hover image swap enhancements */
+
+/* Responsive breakpoints — origin: media queries tailored with Google Gemini */
+@media screen and (max-width: 650px) {
+  .navigationbar {
+    padding: 10px 14px;
+  }
+
+  .announcement-bar {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 14px;
+  }
+
+  .announcement-controls {
+    position: static;
+  }
+
+  .announcement-viewport {
+    width: 100%;
+    padding: 0;
+  }
+
+  .carousel {
+    padding: 0;
+  }
+
+  .carousel-controls {
+    padding: 0 12px;
+  }
+
+  .carousel-track {
+    padding: 0;
+    gap: 0;
+  }
+
+  .slide {
+    flex: 0 0 100%;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .recommended-bar {
+    padding: 20px 12px;
+  }
+
+  .recommended-card {
+    flex: 0 0 100%;
+    width: 100%;
+  }
+
+  .gallery__item {
+    width: 100%;
+    flex-basis: 100%;
+    max-width: 100%;
+    min-height: 260px;
+  }
+
+  .promo-card {
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 52px;
+  }
+
+  .promo-close {
+    top: 12px;
+    right: 12px;
+  }
+
+  .promo-media {
+    flex: none;
+    width: 100%;
+  }
+
+  details > summary,
+  .dropdown-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .footer-columns,
+  .top-bar,
+  .salutation {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .hero-image {
+    min-height: 360px;
+  }
+
+  .hero-split {
+    flex-direction: column;
+    height: 360px;
+  }
+
+  .hero-split img {
+    width: 100%;
+    height: 50%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .brand-bar {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    font-size: 15px;
+    letter-spacing: 1.5px;
+  }
+
+  .brand-utils {
+    gap: 12px;
+  }
+}
