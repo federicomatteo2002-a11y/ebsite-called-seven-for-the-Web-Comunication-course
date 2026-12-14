@@ -1151,3 +1151,14 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
     gap: 12px;
   }
 }
+
+.hero-image + .hero-image {
+  margin-top: 24px;
+}
+
+@media screen and (max-width: 600px) {
+  .hero-image + .hero-image {
+    margin-top: 16px;
+  }
+}
+
