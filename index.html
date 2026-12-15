@@ -58,11 +58,11 @@
         <!-- HOMEWORK ABOUT MAIN PAGE -->
         <!-- MAIN PAGE -->
 
-        <!-- The navigation bar originally came from W3C. I asked Google Gemini to add the links to the menu and search pages. It said how to create navigation class left and navigation class right in order to push each respective element towards the respective sides like in the original Armani site. Menu link pointed to index.html with Google Gemini to avoid 404 errors -->
+        <!-- The navigation bar originally came from W3C. I asked Google Gemini to add the links to the menu and search pages. It said how to create navigation class left and navigation class right in order to push each respective element towards the respective sides like in the original Armani site. Menu link pointed to collections.html with Google Gemini -->
         <nav class="navigationbar" aria-label="Main navigation">
             <div class="navigation-left">
                 <span aria-hidden="true">&#9776;</span>
-                <a href="index.html" aria-label="Open menu">Menu</a>
+                <a href="collections.html" aria-label="Open menu">Menu</a>
             </div>
 
             <div class="navigation-center">
@@ -93,11 +93,12 @@
                 >
             </form>
 
+            <!-- Brand tabs updated with Google Gemini so ALL starts active by default -->
             <div class="brand-tabs" id="brandTabs">
                 <button type="button" class="active" data-brand="ALL">ALL</button>
-                <button type="button" class="active" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
-                <button type="button" class="active" data-brand="ATELIER">ATELIER</button>
-                <button type="button" class="active" data-brand="STUDIO">STUDIO</button>
+                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" data-brand="ATELIER">ATELIER</button>
+                <button type="button" data-brand="STUDIO">STUDIO</button>
             </div>
 
             <div class="products-grid" id="productsGrid"></div>
@@ -119,11 +120,13 @@
     </div>
     <!-- End of the search bar overlay section -->
 
-    <!-- This carousel down here is for the bags and accessories. Originally it came from W3C. Afterwards I asked Gemini to include the links to the pictures; bag anchor links updated with Google Gemini -->
+    <!-- This carousel down here is for the bags and accessories. Originally it came from W3C. Afterwards I asked Gemini to include the links to the pictures; bag anchor links and quick-link bar styled with Google Gemini -->
     <section class="carousel" aria-labelledby="accessories-carousel-heading">
         <h2 id="accessories-carousel-heading" class="visuallyhidden">Giuseppe Rambaldi Accessories</h2>
-        <a href="bags.html#women-bags">Bags for her</a>
-        <a href="bags.html#men-bags">Bags for him</a>
+        <div class="carousel-quick-links">
+            <a href="bags.html#women-bags" class="carousel-pill-link">Bags for her</a>
+            <a href="bags.html#men-bags" class="carousel-pill-link">Bags for him</a>
+        </div>
 
         <!-- START: Carousel navigation buttons added by Gemini -->
         <div class="carousel-controls">
