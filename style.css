@@ -222,6 +222,35 @@ body {
   border: 0;
 }
 
+/* START: Carousel quick-link bar — origin: flexbox button bar styled with Google Gemini */
+.carousel-quick-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 0 4px;
+}
+
+.carousel-pill-link {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #222222;
+  background-color: #ffffff;
+  color: #111111;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.carousel-pill-link:hover,
+.carousel-pill-link:focus-visible {
+  background-color: #111111;
+  color: #ffffff;
+  text-decoration: none;
+}
+/* END: Carousel quick-link bar */
+
 .carousel-controls {
   display: flex;
   justify-content: space-between;
@@ -346,8 +375,8 @@ a {
   transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-a:hover,
-a:focus-visible {
+a:not(.carousel-pill-link):not(.hero-cta):hover,
+a:not(.carousel-pill-link):not(.hero-cta):focus-visible {
   color: #666666;
   text-decoration: underline;
 }
@@ -1064,6 +1093,10 @@ html[data-ab-group="A"] .hero-text .hero-cta::after {
 
   .carousel {
     padding: 0;
+  }
+
+  .carousel-quick-links {
+    padding: 12px 12px 4px;
   }
 
   .carousel-controls {
