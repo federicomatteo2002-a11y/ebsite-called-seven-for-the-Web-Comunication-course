@@ -374,13 +374,12 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* Announcement bar switcher with auto-rotate */
+  /* Announcement bar switcher with continuous auto-rotate */
   const announcements = [
     "Orders placed between 17/11/2026 and 23/12/2026 can be returned until 12/01/2027",
     "Complimentary delivery and exclusive seasonal selection on Giuseppe Rambaldi"
   ];
 
-  const barEl = document.querySelector(".announcement-bar");
   const counterEl = document.getElementById("announcementCounter");
   const prevAnnouncementBtn = document.getElementById("prevAnnouncement");
   const nextAnnouncementBtn = document.getElementById("nextAnnouncement");
@@ -411,15 +410,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     function startAutoRotate() {
-      stopAutoRotate();
-      autoTimer = window.setInterval(showNextAnnouncement, 6000);
-    }
-
-    function stopAutoRotate() {
       if (autoTimer !== null) {
         window.clearInterval(autoTimer);
-        autoTimer = null;
       }
+      autoTimer = window.setInterval(showNextAnnouncement, 6000);
     }
 
     if (prevAnnouncementBtn) {
@@ -434,11 +428,6 @@ document.addEventListener("DOMContentLoaded", function () {
         showNextAnnouncement();
         startAutoRotate();
       });
-    }
-
-    if (barEl) {
-      barEl.addEventListener("mouseenter", stopAutoRotate);
-      barEl.addEventListener("mouseleave", startAutoRotate);
     }
 
     renderAnnouncement();
