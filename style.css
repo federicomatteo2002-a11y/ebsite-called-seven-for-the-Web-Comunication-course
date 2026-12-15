@@ -919,6 +919,12 @@ details > summary:focus-visible {
 
 .return-banner a {
   color: var(--text-primary);
+  transition: color var(--transition-fast), letter-spacing var(--transition-base);
+}
+
+.return-banner a:hover,
+.return-banner a:focus-visible {
+  letter-spacing: 0.4px;
 }
 
 /* Salutation bar — origin: adapted from Ale66 lessons and refined with Google Gemini */
