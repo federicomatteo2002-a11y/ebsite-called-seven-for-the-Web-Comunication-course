@@ -1,8 +1,7 @@
 /* JAVASCRIPT OF THE MAIN PAGE AND SUBPAGES */
 
-// START: Cookies for username and background color preference (80-cookies)
+// START: Cookie for username preference (80-cookies)
 // From lesson 80 of Ale66's repository, adapted by Gemini
-const BG_COOKIE_NAME = "rambaldi_bg_color";
 const USER_COOKIE_NAME = "rambaldi_username";
 
 function getCookiePath() {
@@ -37,28 +36,6 @@ function getCookie(cname) {
   return "";
 }
 
-function isValidCssColor(value) {
-  if (!value || typeof value !== "string") return false;
-  const testEl = document.createElement("div");
-  testEl.style.backgroundColor = "";
-  testEl.style.backgroundColor = value.trim();
-  return testEl.style.backgroundColor !== "";
-}
-
-function applySavedBackgroundColor(colorValue) {
-  if (!isValidCssColor(colorValue)) return;
-  document.body.style.backgroundColor = colorValue.trim();
-}
-
-window.setBackgroundPreference = function (colorValue) {
-  if (!isValidCssColor(colorValue)) {
-    console.warn("Invalid color for background cookie:", colorValue);
-    return;
-  }
-  applySavedBackgroundColor(colorValue);
-  setCookie(BG_COOKIE_NAME, colorValue, 30);
-};
-
 window.setUsernamePreference = function (usernameValue) {
   const cleanName = (usernameValue || "").trim();
   if (!cleanName) return;
@@ -71,19 +48,14 @@ function renderSalutation() {
   if (!salutation) return;
 
   const savedUser = getCookie(USER_COOKIE_NAME);
-  const savedColor = getCookie(BG_COOKIE_NAME);
 
-  if (savedUser && savedColor) {
-    salutation.textContent = `Hello ${savedUser}, good to see you again! Saved background: ${savedColor}`;
-  } else if (savedUser) {
+  if (savedUser) {
     salutation.textContent = `Hello ${savedUser}, good to see you again!`;
-  } else if (savedColor) {
-    salutation.textContent = `Welcome back — saved background: ${savedColor}`;
   } else {
-    salutation.textContent = "First visit — default background applied.";
+    salutation.textContent = "First visit — default palette applied.";
   }
 }
-// END: Cookies for username and background color preference
+// END: Cookie for username preference
 
 // START: Simple A/B testing variant with cookie persistence
 // Origin: Ale66's GitHub repository (84-ab-testing), modified by Google Gemini
@@ -464,12 +436,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  /* Saved cookie preferences & salutation */
+  /* Saved cookie preference & salutation */
   console.log("Now, the available cookies are:", document.cookie);
-  const savedBgColor = getCookie(BG_COOKIE_NAME);
-  if (savedBgColor) {
-    applySavedBackgroundColor(savedBgColor);
-  }
   renderSalutation();
 
   /* A/B test variant initialization */
