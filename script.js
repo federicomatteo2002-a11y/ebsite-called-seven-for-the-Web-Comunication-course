@@ -436,6 +436,60 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
+  /* Smooth back-to-top animation over several seconds */
+  const backToTopLinks = document.querySelectorAll('a[href="#top"], a[href$="#top"]');
+  if (backToTopLinks.length > 0) {
+    function smoothScrollToTop(durationMs) {
+      const startY = window.scrollY || window.pageYOffset || 0;
+      if (startY <= 0) return;
+
+      const startTime = performance.now();
+      let cancelled = false;
+
+      function cancelScroll() {
+        cancelled = true;
+        window.removeEventListener("wheel", cancelScroll, { passive: true });
+        window.removeEventListener("touchstart", cancelScroll, { passive: true });
+      }
+
+      window.addEventListener("wheel", cancelScroll, { passive: true });
+      window.addEventListener("touchstart", cancelScroll, { passive: true });
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function step(now) {
+        if (cancelled) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / durationMs, 1);
+        const eased = easeInOutCubic(progress);
+
+        window.scrollTo(0, Math.round(startY * (1 - eased)));
+
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        } else {
+          cancelScroll();
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    }
+
+    backToTopLinks.forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        const href = link.getAttribute("href") || "";
+        const currentFile = window.location.pathname.split("/").pop();
+        const isSamePageTop = href === "#top" || (currentFile && href.startsWith(currentFile + "#top"));
+        if (!isSamePageTop && href !== "#top") return;
+
+        event.preventDefault();
+        smoothScrollToTop(2400);
+      });
+    });
+  }
+
   /* Saved cookie preference & salutation */
   console.log("Now, the available cookies are:", document.cookie);
   renderSalutation();
@@ -444,3 +498,4 @@ document.addEventListener("DOMContentLoaded", function () {
   const activeGroup = assignAbGroup();
   applyAbVariant(activeGroup);
 });
+
