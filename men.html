@@ -95,9 +95,9 @@
 
             <div class="brand-tabs" id="brandTabs">
                 <button type="button" class="active" data-brand="ALL">ALL</button>
-                <button type="button" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
-                <button type="button" data-brand="ATELIER">ATELIER</button>
-                <button type="button" data-brand="STUDIO">STUDIO</button>
+                <button type="button" class="active" data-brand="GIUSEPPE RAMBALDI">GIUSEPPE RAMBALDI</button>
+                <button type="button" class="active" data-brand="ATELIER">ATELIER</button>
+                <button type="button" class="active" data-brand="STUDIO">STUDIO</button>
             </div>
 
             <div class="products-grid" id="productsGrid"></div>
@@ -268,7 +268,7 @@
         </div>
 
         <div class="recommended-track">
-            <article class="recommended-card">
+            <div class="recommended-card">
                 <a href="men.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1670984281009-863453504c52?fm=jpg&q=80&w=800&h=960&fit=crop"
@@ -276,9 +276,9 @@
                     </div>
                     <span class="recommended-label">Tailored Leather Loafers</span>
                 </a>
-            </article>
+            </div>
 
-            <article class="recommended-card">
+            <div class="recommended-card">
                 <a href="bags.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1681498856888-2f3552c0b189?fm=jpg&q=80&w=800&h=960&fit=crop"
@@ -286,9 +286,9 @@
                     </div>
                     <span class="recommended-label">Minimalist Structured Bag</span>
                 </a>
-            </article>
+            </div>
 
-            <article class="recommended-card">
+            <div class="recommended-card">
                 <a href="bags.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1671028547411-12a7fb233ddd?fm=jpg&q=80&w=800&h=960&fit=crop"
@@ -296,9 +296,9 @@
                     </div>
                     <span class="recommended-label">Matte Black Leather Tote</span>
                 </a>
-            </article>
+            </div>
 
-            <article class="recommended-card">
+            <div class="recommended-card">
                 <a href="women.html" class="recommended-link">
                     <div class="recommended-thumb">
                         <img src="https://plus.unsplash.com/premium_photo-1711051513016-72baa1035293?fm=jpg&q=80&w=800&h=960&fit=crop"
@@ -306,25 +306,17 @@
                     </div>
                     <span class="recommended-label">Evening Footwear Edit</span>
                 </a>
-            </article>
+            </div>
         </div>
     </section>
     <!-- END: Recommended products section -->
 
-    <!-- Discreet collapsible panel for cookie and theme controls -->
+    <!-- Discreet collapsible panel for cookie preferences -->
     <details class="site-preferences">
         <summary>Site preferences &amp; Demo controls</summary>
 
         <!-- proveniente dalla lezione 80 del repository di Ale66 but adapted by Gemini -->
         <div id="salutation" class="salutation"></div>
-
-        <!-- Manual seasonal theme switcher adapted from the seasonal theme lesson (Ale66) and refined with Google Gemini -->
-        <div class="salutation" id="seasonControls" aria-label="Seasonal theme controls">
-            <span>Seasonal theme:</span>
-            <button type="button" data-season-btn="default">Default</button>
-            <button type="button" data-season-btn="blackfriday">Black Friday</button>
-            <button type="button" data-season-btn="christmas">Christmas</button>
-        </div>
     </details>
 
     <!-- Horizontal divider tag from W3C, adapted with Google Gemini -->
