@@ -17,7 +17,15 @@ function setCookie(cookie_name, cookie_value, cookie_validity_in_days) {
   d.setTime(now + (cookie_validity_in_days * 24 * 60 * 60 * 1000));
   const expires = "expires=" + d.toUTCString();
   const cookiePath = getCookiePath();
-  document.cookie = cookie_name + "=" + encodeURIComponent(cookie_value) + ";" + expires + ";path=" + cookiePath + ";SameSite=Lax";
+  document.cookie =
+    cookie_name +
+    "=" +
+    encodeURIComponent(cookie_value) +
+    ";" +
+    expires +
+    ";path=" +
+    cookiePath +
+    ";SameSite=Lax";
   console.log("ok, I'm setting:", cookie_name, "=", cookie_value);
 }
 
@@ -48,7 +56,6 @@ function renderSalutation() {
   if (!salutation) return;
 
   const savedUser = getCookie(USER_COOKIE_NAME);
-
   if (savedUser) {
     salutation.textContent = `Hello ${savedUser}, good to see you again!`;
   } else {
@@ -62,8 +69,7 @@ function renderSalutation() {
 const AB_GROUP_COOKIE_NAME = "rambaldi_ab_group";
 
 function randAssign() {
-  const myrand = Math.random();
-  return myrand >= 0.5 ? "A" : "B";
+  return Math.random() >= 0.5 ? "A" : "B";
 }
 
 function assignAbGroup() {
@@ -85,7 +91,11 @@ function applyAbVariant(group) {
   document.documentElement.dataset.abGroup = group;
 
   const ctaLink = document.querySelector(".hero-text .hero-cta");
-  if (ctaLink && (ctaLink.textContent.trim() === "Discover" || ctaLink.textContent.trim() === "Discover the collection")) {
+  if (
+    ctaLink &&
+    (ctaLink.textContent.trim() === "Discover" ||
+      ctaLink.textContent.trim() === "Discover the collection")
+  ) {
     ctaLink.textContent = group === "A" ? "Discover the collection" : "Discover";
   }
 
@@ -141,13 +151,13 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Navigation bar scroll state */
   const navbar = document.querySelector(".navigationbar");
   if (navbar) {
-    window.addEventListener("scroll", function () {
-      if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
-      } else {
-        navbar.classList.remove("scrolled");
-      }
-    }, { passive: true });
+    window.addEventListener(
+      "scroll",
+      function () {
+        navbar.classList.toggle("scrolled", window.scrollY > 50);
+      },
+      { passive: true }
+    );
   }
 
   /* Search overlay open, close, live input filtering, and brand tabs */
@@ -187,25 +197,26 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    productsGrid.innerHTML = matches.map(function (item) {
-      return `
-        <a href="${item.href}" class="search-gallery__card">
-          <div class="search-gallery__media">
-            <img src="${item.image}" alt="${item.name}" class="search-gallery__img-main" loading="lazy">
-          </div>
-          <div class="search-gallery__meta">
-            <span class="search-gallery__brand">${item.brand}</span>
-            <span class="search-gallery__name">${item.name}</span>
-          </div>
-        </a>
-      `;
-    }).join("");
+    productsGrid.innerHTML = matches
+      .map(function (item) {
+        return `
+          <a href="${item.href}" class="search-gallery__card">
+            <div class="search-gallery__media">
+              <img src="${item.image}" alt="${item.name}" class="search-gallery__img-main" loading="lazy">
+            </div>
+            <div class="search-gallery__meta">
+              <span class="search-gallery__brand">${item.brand}</span>
+              <span class="search-gallery__name">${item.name}</span>
+            </div>
+          </a>
+        `;
+      })
+      .join("");
   }
 
   function filterSearchOverlay() {
     const query = searchInput ? searchInput.value.trim().toLowerCase() : "";
 
-    // Filter dedicated page gallery cards (.search-gallery__card)
     pageGalleryCards.forEach(function (card) {
       const brandEl = card.querySelector(".search-gallery__brand");
       const nameEl = card.querySelector(".search-gallery__name");
@@ -218,7 +229,6 @@ document.addEventListener("DOMContentLoaded", function () {
       card.hidden = !(matchesBrand && matchesQuery);
     });
 
-    // Filter homepage static gallery items (.gallery__item) if present
     legacyGalleryItems.forEach(function (item) {
       const img = item.querySelector("img");
       const altText = img ? img.alt.toLowerCase() : "";
@@ -226,7 +236,6 @@ document.addEventListener("DOMContentLoaded", function () {
       item.style.display = matchesQuery ? "" : "none";
     });
 
-    // Render live matching catalog cards when user types or picks a brand tab
     renderProductsGrid(query, selectedBrand);
   }
 
@@ -324,10 +333,9 @@ document.addEventListener("DOMContentLoaded", function () {
   if (track && carouselPrevBtn && carouselNextBtn) {
     function getScrollStep() {
       const firstSlide = track.querySelector(".slide");
-      const gap = 16;
-      if (!firstSlide) {
-        return 300;
-      }
+      if (!firstSlide) return 300;
+      const computedGap = parseFloat(window.getComputedStyle(track).gap);
+      const gap = Number.isFinite(computedGap) ? computedGap : 16;
       return firstSlide.getBoundingClientRect().width + gap;
     }
 
@@ -426,14 +434,13 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  if (saveVisitorNameBtn) {
-    saveVisitorNameBtn.addEventListener("click", handleSaveVisitorName);
-  }
   if (usernameCookieForm) {
     usernameCookieForm.addEventListener("submit", function (event) {
       event.preventDefault();
       handleSaveVisitorName();
     });
+  } else if (saveVisitorNameBtn) {
+    saveVisitorNameBtn.addEventListener("click", handleSaveVisitorName);
   }
 
   /* Smooth back-to-top animation over several seconds */
@@ -481,7 +488,8 @@ document.addEventListener("DOMContentLoaded", function () {
       link.addEventListener("click", function (event) {
         const href = link.getAttribute("href") || "";
         const currentFile = window.location.pathname.split("/").pop();
-        const isSamePageTop = href === "#top" || (currentFile && href.startsWith(currentFile + "#top"));
+        const isSamePageTop =
+          href === "#top" || (currentFile && href.startsWith(currentFile + "#top"));
         if (!isSamePageTop && href !== "#top") return;
 
         event.preventDefault();
@@ -498,4 +506,3 @@ document.addEventListener("DOMContentLoaded", function () {
   const activeGroup = assignAbGroup();
   applyAbVariant(activeGroup);
 });
-
