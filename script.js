@@ -363,11 +363,19 @@ document.addEventListener("DOMContentLoaded", function () {
   const counterEl = document.getElementById("announcementCounter");
   const prevAnnouncementBtn = document.getElementById("prevAnnouncement");
   const nextAnnouncementBtn = document.getElementById("nextAnnouncement");
+  const marqueeEl = document.querySelector(".announcement-marquee");
   const textEls = document.querySelectorAll(".announcement-marquee .announcement-text");
 
   if (textEls.length && announcements.length > 0) {
     let currentIndex = 0;
     let autoTimer = null;
+
+    function restartMarqueeAnimation() {
+      if (!marqueeEl) return;
+      marqueeEl.style.animation = "none";
+      void marqueeEl.offsetWidth;
+      marqueeEl.style.animation = "";
+    }
 
     function renderAnnouncement() {
       const message = announcements[currentIndex];
@@ -377,6 +385,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (counterEl) {
         counterEl.textContent = `${currentIndex + 1} / ${announcements.length}`;
       }
+      restartMarqueeAnimation();
     }
 
     function showNextAnnouncement() {
