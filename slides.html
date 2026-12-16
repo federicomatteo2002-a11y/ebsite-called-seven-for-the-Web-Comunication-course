@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Giuseppe Rambaldi — Technical Presentation</title>
+  <style>
+    body { font-family: Arial, sans-serif; }
+    .remark-slide-content { padding: 2em; }
+  </style>
+</head>
+<body>
+  <textarea id="source"></textarea>
+
+  <script src="https://remarkjs.com/downloads/remark-latest.min.js"></script>
+  <script>
+    fetch('slides.md')
+      .then(function (response) { return response.text(); })
+      .then(function (markdown) {
+        document.getElementById('source').textContent = markdown;
+        remark.create();
+      });
+  </script>
+</body>
+</html>
