@@ -584,7 +584,8 @@ h1 {
 .announcement-marquee {
   display: flex;
   align-items: center;
-  width: max-content;
+  width: 100%;
+  overflow: hidden;
   will-change: transform;
   animation: announcement-scroll-reverse 18s linear infinite;
 }
@@ -596,17 +597,20 @@ h1 {
 
 .announcement-marquee .announcement-text {
   flex: 0 0 auto;
-  padding: 0 48px 0 0;
+  width: 100%;
+  padding: 0 24px;
   margin: 0;
   white-space: nowrap;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 @keyframes announcement-scroll-reverse {
   0% {
-    transform: translateX(-50%);
+    transform: translateX(100%);
   }
   100% {
-    transform: translateX(0);
+    transform: translateX(-100%);
   }
 }
 /* END: Main announcement bar styles */
